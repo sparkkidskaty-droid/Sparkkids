@@ -27,11 +27,11 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 
 **Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`. `team.bios` holds the bios.
 
-**Contact form.** `components/ContactForm.tsx` → `submitContact` in `app/actions.ts` → Supabase REST insert into `camp_interest` → database webhook → `supabase/functions/notify-signup` (emails through Resend, optional Google Sheet). `lib/topics.ts` lists the topics, and `?topic=donate` preselects one. Only the `camp` topic asks for a camper. Camp rows leave `topic` out of the insert so signups work even before migration 0003 has been run. Adding a topic means changing `lib/topics.ts`, the check in the database, the copy, the admin table and the edge function.
+**Contact form.** `components/ContactForm.tsx` → `submitContact` in `app/actions.ts` → Supabase REST insert into `camp_interest` → database webhook → `supabase/functions/notify-signup` (emails through Resend, optional Google Sheet). `lib/topics.ts` lists the topics, and `?topic=donate` preselects one. Only the `camp` topic asks for a camper. sparkkids.org cannot receive email, so replies go to `NOTIFY_EMAIL`. Adding a topic means changing `lib/topics.ts`, the check in the database, the copy, the admin table and the edge function.
 
 **Admin.** `/admin` is protected by `ADMIN_PASSWORD` and refuses everyone when that is unset. It reads rows with the service role key.
 
-**Migrations and the edge function are not deployed by Vercel.** Run and deploy them in Supabase by hand.
+**Migrations and the edge function are not deployed by Vercel.** Run and deploy them in Supabase by hand. Migrations 0001 to 0003 and the current `notify-signup` were live as of 2026-12-22. The project is on the free plan, which pauses after about a week without use; while paused, every form submission fails. If the form breaks, check that first.
 
 ## Design
 
@@ -57,6 +57,7 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 
 ## Still open
 
+- Stop Supabase from pausing: a paid plan or a small daily check.
 - Details for the next camp, bios for Benson, William and Alex, a team photo.
 - Old photos with GPS data remain in git history from before the redesign.
 - WeChat group QR codes can expire: replace `assets/wechat-qr.png` when that happens.

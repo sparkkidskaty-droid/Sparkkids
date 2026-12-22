@@ -90,6 +90,7 @@ Deno.serve(async (req) => {
       const { error } = await resend.emails.send({
         from: FROM,
         to: notifyEmails,
+        replyTo: String(r.parent_email),
         subject: r.camper_name
           ? `New camp signup: ${r.camper_name}`
           : `New message (${r.topic}) from ${r.parent_name}`,
@@ -111,6 +112,8 @@ Deno.serve(async (req) => {
     const { error: parentError } = await resend.emails.send({
       from: FROM,
       to: [String(r.parent_email)],
+      // sparkkids.org can't receive mail, so replies go to the camp inbox.
+      replyTo: notifyEmails.length > 0 ? notifyEmails : undefined,
       subject: confirmation.subject,
       html: confirmation.html,
     });

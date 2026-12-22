@@ -15,7 +15,7 @@ Set in Supabase → Edge Functions → Secrets:
 | Name               | Value                                             |
 | ------------------ | ------------------------------------------------- |
 | `RESEND_API_KEY`   | Resend API key (`re_...`)                          |
-| `NOTIFY_EMAIL`     | Camp inbox (comma-separate for several recipients) |
+| `NOTIFY_EMAIL`     | Camp inbox (comma-separate for several). Parents see it when they reply. |
 | `SHEET_WEBHOOK_URL`| Google Apps Script Web App URL (optional)          |
 
 ## Parent confirmation requires a verified domain

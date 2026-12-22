@@ -23,10 +23,11 @@ export function Ball({ className }: { className?: string }) {
 /** Page title on the green court surround, right under the header. */
 export function PageHeading({ title, intro }: { title: string; intro: string }) {
   return (
-    <div className="bg-green text-white">
-      <div className={`${PAGE} pb-12 pt-10 sm:pb-16 sm:pt-16`}>
+    <div className="overflow-x-clip bg-green text-white">
+      <div className={`${PAGE} relative pb-14 pt-10 sm:pb-16 sm:pt-16`}>
         <h1 className="max-w-5xl text-title">{title}</h1>
         <p className="mt-5 max-w-[62ch] text-lede text-on-court">{intro}</p>
+        <Ball className="ball-roll absolute bottom-0 right-5 size-7 sm:right-8 sm:size-9" />
       </div>
     </div>
   );

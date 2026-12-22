@@ -142,8 +142,83 @@
     var(--color-ink);
 }
 
+/* Inner page titles: a ball rolls along the bottom edge and stops. */
+.ball-roll {
+  animation: ball-roll 1.5s 0.15s cubic-bezier(0.16, 0.75, 0.3, 1) backwards;
+}
+
+@keyframes ball-roll {
+  from {
+    transform: translateX(max(-80vw, -60rem)) rotate(-1080deg);
+  }
+}
+
+/* A sent message: the same bounce as the headline ball. */
+.ball-land {
+  font-size: 3.5rem;
+  animation: ball-drop 1.15s backwards;
+}
+
+/* Camp morning: scrolling pulls the net across, then carries the ball over it.
+   Browsers without scroll timelines show the finished drawing. */
+@supports (animation-timeline: view()) {
+  .rally {
+    view-timeline: --rally block;
+  }
+
+  .rally .net {
+    transform-origin: left;
+    animation: net-up linear both;
+    animation-timeline: --rally;
+    animation-range: cover 5% cover 30%;
+  }
+
+  .rally .ball-over {
+    animation: ball-over linear both;
+    animation-timeline: --rally;
+    animation-range: cover 28% cover 56%;
+  }
+}
+
+@keyframes net-up {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes ball-over {
+  0% {
+    opacity: 0;
+    transform: translate(min(58vw, 34rem), -6.25rem) rotate(620deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(min(30vw, 17rem), -7.25rem) rotate(330deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  74% {
+    transform: translate(min(9vw, 5rem), 0) rotate(100deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  87% {
+    transform: translate(min(4vw, 2.25rem), -1.5rem) rotate(45deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ball-stop svg {
+  .ball-stop svg,
+  .ball-roll,
+  .ball-land,
+  .rally .net,
+  .rally .ball-over {
     animation: none;
   }
 }

@@ -9,10 +9,10 @@ export default function CampMorning({ t }: { t: Copy["morning"] }) {
   return (
     <ol className="border-4 border-white bg-court text-white">
       <Half {...t.sports} />
-      <li className="relative">
+      <li className="rally relative">
         <div aria-hidden className="net -mx-3 h-10 sm:-mx-6 sm:h-12" />
         <p className="flex items-center gap-3 px-5 pt-5 text-lg font-bold sm:px-10 sm:pt-7">
-          <Ball className="size-6 flex-none" />
+          <Ball className="ball-over size-6 flex-none" />
           {t.drive}
         </p>
       </li>

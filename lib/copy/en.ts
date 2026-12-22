@@ -13,7 +13,7 @@ export const en = {
     team: {
       title: "Team | Spark Kids",
       description:
-        "Meet Benson, William, Alex, Mathew and Daniel, the five co-founders who coach, teach and run Spark Kids camps.",
+        "Meet Benson, William, Alex, Matthew and Daniel, the five co-founders who coach, teach and run Spark Kids camps.",
     },
     programs: {
       title: "Programs | Spark Kids",
@@ -152,7 +152,7 @@ export const en = {
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
     bios: {
-      Mathew: "Coaches tennis and teaches different subjects.",
+      Matthew: "Coaches tennis and teaches different subjects.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website.",
     } as Partial<Record<string, string>>,

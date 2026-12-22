@@ -15,7 +15,7 @@ export const zh: Copy = {
     team: {
       title: "团队 | Spark Kids",
       description:
-        "认识 Benson、William、Alex、Mathew 和 Daniel：五位联合创始人，负责 Spark Kids 营地的教练、授课和组织。",
+        "认识 Benson、William、Alex、Matthew 和 Daniel：五位联合创始人，负责 Spark Kids 营地的教练、授课和组织。",
     },
     programs: {
       title: "营地安排 | Spark Kids",
@@ -143,7 +143,7 @@ export const zh: Copy = {
     intro: "运动由我们带，课由我们上，每个营地日都一起负责。",
     role: "联合创始人",
     bios: {
-      Mathew: "担任网球教练，也教授不同的科目。",
+      Matthew: "担任网球教练，也教授不同的科目。",
       Daniel: "在球场上当教练，在教室里上课，也做了这个网站。",
     },
     joinTitle: "想和我们一起当教练或老师吗？",

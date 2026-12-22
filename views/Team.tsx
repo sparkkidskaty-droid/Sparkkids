@@ -6,7 +6,7 @@ import { copy, href, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
 
 // Display order. Add a bio under team.bios in lib/copy (both languages).
-const TEAM = ["Benson", "William", "Alex", "Mathew", "Daniel"];
+const TEAM = ["Benson", "William", "Alex", "Matthew", "Daniel"];
 
 export default function Team({ lang }: { lang: Lang }) {
   const t = copy[lang].team;

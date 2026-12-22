@@ -152,6 +152,7 @@ export const en = {
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
     bios: {
+      Mathew: "Coaches tennis and teaches different subjects.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website.",
     } as Partial<Record<string, string>>,

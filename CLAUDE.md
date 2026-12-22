@@ -57,6 +57,6 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 
 ## Still open
 
-- Details for the next camp, bios for the other co-founders, a team photo.
+- Details for the next camp, bios for Benson, William and Alex, a team photo.
 - Old photos with GPS data remain in git history from before the redesign.
 - WeChat group QR codes can expire: replace `assets/wechat-qr.png` when that happens.

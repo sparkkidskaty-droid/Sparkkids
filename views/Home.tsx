@@ -16,21 +16,27 @@ export default function Home({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} page="home">
       <section className="overflow-x-clip bg-green text-white">
-        <div className={`${PAGE} pt-8 sm:pt-10`}>
+        <div className={`${PAGE} relative z-10 pt-8 sm:pt-10`}>
           <h1 className="text-hero">
             {t.titleBefore}
             <span className="whitespace-nowrap">
               {t.titleLast}
               <span className="ball-stop">
                 {t.titleStop}
-                <Ball />
+                <span className="ball-x">
+                  <span className="ball-y">
+                    <span className="ball-squash">
+                      <Ball />
+                    </span>
+                  </span>
+                </span>
               </span>
             </span>
           </h1>
         </div>
         {/* The court: a photo of ours above the line, the pitch and buttons below it. */}
         <div className={`${PAGE} mt-7 sm:mt-9`}>
-          <div className="border-4 border-b-0 border-white bg-court">
+          <div className="court-shake border-4 border-b-0 border-white bg-court">
             <Image
               src={photos.courtLines}
               alt={t.heroAlt}

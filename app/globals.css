@@ -90,46 +90,163 @@
   overflow-wrap: anywhere;
 }
 
-/* The home headline's full stop is a tennis ball that bounces in once. */
+/* The site's one animation. A big tennis ball flies in, bounces twice on the
+   white court line under the Home headline, then hops up and shrinks into the
+   headline's full stop. Each wrapper moves one thing (across, height, squash,
+   spin) on the same clock, so the bounces stay in step with .court-shake. */
 .ball-stop {
   position: relative;
   display: inline-block;
-  width: 0.27em;
+  width: 0.3em;
   color: transparent;
+  /* From the full stop down to the court line. */
+  --line: calc(0.17em + 1.75rem + 4px);
+  --travel: -75vw;
 }
 
-.ball-stop svg {
+@media (width >= 40rem) {
+  .ball-stop {
+    --line: calc(0.17em + 2.25rem + 4px);
+  }
+}
+
+@media (width >= 64rem) {
+  .ball-stop {
+    --travel: -85vw;
+  }
+}
+
+.ball-stop span {
+  display: block;
+  height: 100%;
+}
+
+.ball-stop .ball-x {
   position: absolute;
   left: 0.03em;
   bottom: 0.17em;
-  width: 0.24em;
-  height: 0.24em;
-  animation: ball-drop 1.15s 0.2s backwards;
+  width: 0.27em;
+  height: 0.27em;
 }
 
-@keyframes ball-drop {
-  0% {
-    transform: translate(-1.6em, -3.2em) rotate(-300deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+.ball-y,
+.ball-squash {
+  transform-origin: bottom;
+}
+
+.ball-stop svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-x {
+    animation: ball-x 4.2s 0.4s linear backwards;
   }
-  42% {
-    transform: translate(-0.7em, 0) rotate(-130deg);
-    animation-timing-function: cubic-bezier(0.1, 0.5, 0.4, 1);
+
+  .ball-y {
+    animation: ball-y 4.2s 0.4s linear backwards;
   }
-  62% {
-    transform: translate(-0.35em, -0.75em) rotate(-70deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+
+  .ball-squash {
+    animation: ball-squash 4.2s 0.4s linear backwards;
   }
-  82% {
-    transform: translate(-0.1em, 0) rotate(-20deg);
-    animation-timing-function: cubic-bezier(0.1, 0.5, 0.4, 1);
+
+  .ball-stop svg {
+    animation: ball-spin 4.2s 0.4s linear backwards;
   }
-  91% {
-    transform: translate(-0.04em, -0.16em) rotate(-8deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+
+  .court-shake {
+    animation: court-shake 4.2s 0.4s linear backwards;
   }
-  100% {
+}
+
+@keyframes ball-x {
+  from {
+    transform: translateX(var(--travel));
+  }
+  88%,
+  to {
     transform: none;
+  }
+}
+
+@keyframes ball-y {
+  0% {
+    transform: translateY(-4.5em) scale(3);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  26% {
+    transform: translateY(var(--line)) scale(3);
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  45% {
+    transform: translateY(-1.05em) scale(3);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  64% {
+    transform: translateY(var(--line)) scale(3);
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  78% {
+    transform: translateY(-0.95em) scale(1.8);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  88% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  94% {
+    transform: translateY(-0.2em);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+}
+
+@keyframes ball-squash {
+  0%,
+  24.5%,
+  29%,
+  62.5%,
+  67%,
+  87%,
+  90% {
+    transform: none;
+  }
+  26%,
+  64% {
+    transform: scale(1.13, 0.86);
+  }
+  88% {
+    transform: scale(1.12, 0.86);
+  }
+}
+
+@keyframes ball-spin {
+  from {
+    transform: rotate(-900deg);
+  }
+  94%,
+  to {
+    transform: none;
+  }
+}
+
+/* The court gives a little each time the ball hits it. */
+@keyframes court-shake {
+  0%,
+  25.5%,
+  33%,
+  63.5%,
+  71% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  65% {
+    transform: translateY(9px);
+  }
+  30%,
+  68% {
+    transform: translateY(-3px);
   }
 }
 
@@ -140,87 +257,6 @@
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1.5px, transparent 1.5px 11px),
     repeating-linear-gradient(0deg, rgb(255 255 255 / 0.55) 0 1.5px, transparent 1.5px 11px),
     var(--color-ink);
-}
-
-/* Inner page titles: a ball rolls along the bottom edge and stops. */
-.ball-roll {
-  animation: ball-roll 1.5s 0.15s cubic-bezier(0.16, 0.75, 0.3, 1) backwards;
-}
-
-@keyframes ball-roll {
-  from {
-    transform: translateX(max(-80vw, -60rem)) rotate(-1080deg);
-  }
-}
-
-/* A sent message: the same bounce as the headline ball. */
-.ball-land {
-  font-size: 3.5rem;
-  animation: ball-drop 1.15s backwards;
-}
-
-/* Camp morning: scrolling pulls the net across, then carries the ball over it.
-   Browsers without scroll timelines show the finished drawing. */
-@supports (animation-timeline: view()) {
-  .rally {
-    view-timeline: --rally block;
-  }
-
-  .rally .net {
-    transform-origin: left;
-    animation: net-up linear both;
-    animation-timeline: --rally;
-    animation-range: cover 5% cover 30%;
-  }
-
-  .rally .ball-over {
-    animation: ball-over linear both;
-    animation-timeline: --rally;
-    animation-range: cover 28% cover 56%;
-  }
-}
-
-@keyframes net-up {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes ball-over {
-  0% {
-    opacity: 0;
-    transform: translate(min(58vw, 34rem), -6.25rem) rotate(620deg);
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
-  }
-  12% {
-    opacity: 1;
-  }
-  40% {
-    transform: translate(min(30vw, 17rem), -7.25rem) rotate(330deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-  74% {
-    transform: translate(min(9vw, 5rem), 0) rotate(100deg);
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
-  }
-  87% {
-    transform: translate(min(4vw, 2.25rem), -1.5rem) rotate(45deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ball-stop svg,
-  .ball-roll,
-  .ball-land,
-  .rally .net,
-  .rally .ball-over {
-    animation: none;
-  }
 }
 
 /* The menu button swaps its icon when the mobile menu is open. */

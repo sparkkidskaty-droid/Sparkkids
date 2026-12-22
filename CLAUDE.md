@@ -39,7 +39,7 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 - It must also not look like NextVox, the owner's other site. An earlier version was rejected for that. Do not bring back: hand-drawn underline, four-point star, text-left/photo-right hero, filled and outline button pair, pale blue sections, navy footer with a tagline, scrolling strip.
 - The idea is a real tennis court: green surround (header, page titles, footer), blue court, thick white painted lines, uppercase jersey headings, camp-shirt orange for buttons.
 - Signature piece: the camp morning drawn as a court with a net (`CampMorning`).
-- Motion is one tennis ball, in four places: Home headline full stop, inner page titles, over the net in the camp morning (scroll-driven), and the sent-message screen. The owner wants it professional and not overboard. CSS only, transform and opacity only, and off under reduced motion.
+- One animation on the whole site, on purpose: on Home a big tennis ball bounces off the court line and becomes the headline's full stop. The owner tried small ball animations in several places and chose one slow, noticeable moment instead. Do not add more. CSS only, off under reduced motion.
 - Colors, type sizes and corners are only the tokens in `app/globals.css`; Tailwind's default colors and radii are switched off.
 - Text on orange is navy. White on orange fails contrast.
 - Chinese headings only break at punctuation. Put a `\u200b` in the copy where another break is wanted.

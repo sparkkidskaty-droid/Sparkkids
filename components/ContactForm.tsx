@@ -13,7 +13,7 @@ import {
 import { issueFormToken, submitContact, type ContactState } from "@/app/actions";
 import type { Copy, Lang } from "@/lib/i18n";
 import { isTopic, TOPICS, type Topic } from "@/lib/topics";
-import { Ball, buttonPrimary } from "./ui";
+import { buttonPrimary } from "./ui";
 
 const inputClass =
   "mt-1.5 block min-h-12 w-full rounded-control border border-ink/50 bg-white px-3.5 py-2.5 text-lg";
@@ -65,7 +65,6 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
     const camp = state.success === "camp";
     return (
       <div role="status" className="border-t-4 border-spark pt-6">
-        <Ball className="ball-land mb-4 size-10" />
         <h2 className="text-section">{camp ? t.successCampTitle : t.successMessageTitle}</h2>
         <p className="mt-2 text-lede text-ink-soft">
           {camp ? t.successCampBody : t.successMessageBody}

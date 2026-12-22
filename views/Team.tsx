@@ -13,8 +13,8 @@ export default function Team({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="team">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} />
+      <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
           <ul className="border-t-2 border-ink lg:col-span-6">
             {TEAM.map((name) => (

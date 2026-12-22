@@ -47,8 +47,8 @@ export default function Gallery({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="gallery">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} />
+      <div className={`${PAGE} pt-12 sm:pt-16`}>
         {set(t.court, COURT, true)}
         {set(t.classroom, CLASSROOM, false)}
       </div>

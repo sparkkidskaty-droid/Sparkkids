@@ -25,7 +25,7 @@ export default function Shell({
       key={key}
       href={href(lang, key)}
       aria-current={key === page ? "page" : undefined}
-      className="py-2 font-bold text-on-court decoration-spark decoration-[3px] underline-offset-8 hover:text-white hover:underline aria-[current]:text-white aria-[current]:underline"
+      className="py-2 font-display text-xl font-bold text-on-court decoration-white decoration-[3px] underline-offset-8 hover:text-white hover:underline aria-[current]:text-white aria-[current]:underline"
     >
       {t.nav[key]}
     </Link>
@@ -51,7 +51,7 @@ export default function Shell({
         {t.nav.skip}
       </a>
 
-      <header className="sticky top-0 z-40 bg-ink">
+      <header className="sticky top-0 z-40 bg-green">
         <div className={`${PAGE} flex min-h-16 items-center gap-x-8`}>
           <Link href={href(lang, "home")} className="flex-none">
             <Image src={logo} alt="Spark Kids" loading="eager" className="h-9 w-auto" sizes="90px" />
@@ -65,7 +65,7 @@ export default function Shell({
             {languageLink}
             <Link
               href={href(lang, "contact")}
-              className="hidden min-h-11 items-center rounded-control bg-spark px-5 font-bold text-ink transition-colors hover:bg-spark-bright min-[400px]:inline-flex"
+              className="hidden min-h-11 items-center rounded-control bg-spark px-5 font-display text-xl font-extrabold text-ink transition-colors hover:bg-spark-bright min-[400px]:inline-flex"
             >
               {t.nav.signup}
             </Link>
@@ -88,7 +88,7 @@ export default function Shell({
               </summary>
               <nav
                 aria-label={t.nav.label}
-                className={`${PAGE} absolute inset-x-0 top-full grid grid-cols-2 gap-x-6 gap-y-1 border-t border-white/20 bg-ink pb-6 pt-4 text-xl shadow-[0_16px_24px_-12px_rgb(20_33_61/0.5)]`}
+                className={`${PAGE} absolute inset-x-0 top-full grid grid-cols-2 gap-x-6 gap-y-1 border-t border-white/20 bg-green pb-6 pt-4 text-2xl shadow-[0_16px_24px_-12px_rgb(20_33_61/0.5)]`}
               >
                 {links}
               </nav>
@@ -101,28 +101,25 @@ export default function Shell({
         {children}
       </main>
 
-      <footer className="bg-ink text-on-court">
-        <div className={`${PAGE} grid gap-10 py-14 md:grid-cols-[1fr_auto] md:items-end`}>
-          <div>
-            <p className="font-display text-section font-extrabold text-white">
-              {t.footer.line}
-            </p>
-            <p className="mt-3 max-w-[46ch]">{t.footer.about}</p>
+      <footer className="bg-green text-on-court">
+        <div className={`${PAGE} pb-10 pt-12`}>
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-7">
+            <Image src={logo} alt="" className="h-16 w-auto" sizes="160px" />
+            <ul className="flex flex-wrap gap-x-7 gap-y-1">
+              {NAV.map((key) => (
+                <li key={key}>
+                  <Link
+                    href={href(lang, key)}
+                    className="inline-block py-1.5 font-display text-xl font-bold underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {t.nav[key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid grid-cols-2 gap-x-12 gap-y-1 sm:grid-cols-3">
-            {NAV.map((key) => (
-              <li key={key}>
-                <Link
-                  href={href(lang, key)}
-                  className="inline-block py-1.5 underline-offset-4 hover:text-white hover:underline"
-                >
-                  {t.nav[key]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="border-t border-white/20 pt-5 text-sm md:col-span-2">
-            &copy; {new Date().getFullYear()} {t.footer.legal}
+          <p className="mt-10 border-t-4 border-white pt-5">
+            {t.footer.about} &copy; {new Date().getFullYear()} {t.footer.legal}
           </p>
         </div>
       </footer>

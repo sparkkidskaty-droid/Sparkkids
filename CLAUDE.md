@@ -36,9 +36,11 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 ## Design
 
 - Goal: does not look AI-made. No card grids, pills, small labels above headings, gradients or filler text. Photos of real camps lead.
-- Colors, type sizes and corners are only the tokens in `app/globals.css`; Tailwind's default colors and radii are switched off. Navy and orange come from the logo, court blue from the courts.
+- It must also not look like NextVox, the owner's other site. An earlier version was rejected for that. Do not bring back: hand-drawn underline, four-point star, text-left/photo-right hero, filled and outline button pair, pale blue sections, navy footer with a tagline, scrolling strip.
+- The idea is a real tennis court: green surround (header, page titles, footer), blue court, thick white painted lines, uppercase jersey headings, camp-shirt orange for buttons.
+- Signature pieces: the tennis ball that bounces in as the Home headline's full stop (the site's only animation), and the camp morning drawn as a court with a net (`CampMorning`).
+- Colors, type sizes and corners are only the tokens in `app/globals.css`; Tailwind's default colors and radii are switched off.
 - Text on orange is navy. White on orange fails contrast.
-- Two signature pieces, used sparingly: the hand-drawn underline (`Marker`, Home headline only) and the camp morning drawn as a tennis court (`CampMorning`).
 - Chinese headings only break at punctuation. Put a `\u200b` in the copy where another break is wanted.
 
 ## Photos

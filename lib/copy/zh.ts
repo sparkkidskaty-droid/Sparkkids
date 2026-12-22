@@ -51,7 +51,6 @@ export const zh: Copy = {
     switchLang: "English",
   },
   footer: {
-    line: "来试试新东西吧。",
     about: "Spark Kids 在德州凯蒂举办低价的运动与学习营。",
     legal: "Spark Kids，一家注册非营利组织。",
   },
@@ -74,9 +73,9 @@ export const zh: Copy = {
     },
   },
   home: {
-    titleBefore: "每个孩子都该\u200b有机会尝试",
-    titleMarked: "运动和学习",
-    titleAfter: "。",
+    titleBefore: "每个孩子\u200b都该有机会\u200b尝试\u200b运动和\u200b",
+    titleLast: "学习",
+    titleStop: "。",
     intro:
       "我们在德州凯蒂举办低价营地。孩子们一个上午就能打网球、跑步、上动手课程，家长也不必为每一项都付全价，就能知道孩子喜欢什么。",
     signup: "报名营地",
@@ -94,7 +93,7 @@ export const zh: Copy = {
     classAlt: "Spark Kids 老师在读书会上讲解人物关系图",
     courtAlt: "营员在树荫下的网球场练习正手",
     photosLink: "查看更多照片",
-    helpTitle: "帮助更多孩子走上球场",
+    helpTitle: "帮助更多孩子\u200b走上球场",
     helpBody:
       "捐款用于营地奖学金，以及为有需要的孩子购买运动装备和课堂用品。我们也在寻找愿意当教练和老师的人。",
     helpCta: "捐款或做志愿者",

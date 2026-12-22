@@ -10,8 +10,8 @@ export default function Contact({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="contact">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} />
+      <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-16 gap-y-14 pb-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <ContactForm lang={lang} t={copy[lang].form} />

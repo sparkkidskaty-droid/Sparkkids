@@ -10,16 +10,14 @@ export default function About({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="about">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} />
         <Image
           src={photos.courtHuddle}
           alt={t.photoAlt}
           preload
-          sizes="(min-width: 1216px) 72rem, 100vw"
-          className="aspect-[16/9] rounded-photo object-cover md:aspect-[21/9]"
+          sizes="100vw"
+          className="aspect-[16/9] w-full border-y-4 border-white object-cover md:aspect-[3/1]"
         />
-      </div>
 
       <section className={`${PAGE} grid gap-x-14 gap-y-8 py-16 sm:py-20 lg:grid-cols-12`}>
         <h2 className="text-section lg:col-span-4">{t.problemTitle}</h2>

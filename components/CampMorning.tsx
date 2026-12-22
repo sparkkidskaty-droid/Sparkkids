@@ -1,5 +1,5 @@
 import type { Copy } from "@/lib/i18n";
-import { Star } from "./ui";
+import { Ball } from "./ui";
 
 /**
  * The camp morning drawn as a tennis court: sports on one side of the net,
@@ -7,18 +7,14 @@ import { Star } from "./ui";
  */
 export default function CampMorning({ t }: { t: Copy["morning"] }) {
   return (
-    <ol className="grid border-2 border-white/85 bg-court text-white md:grid-cols-[1fr_11rem_1fr]">
+    <ol className="border-4 border-white bg-court text-white">
       <Half {...t.sports} />
-      <li className="relative flex items-center justify-center px-6 py-5 md:px-0">
-        {/* The net */}
-        <span
-          aria-hidden
-          className="absolute inset-x-0 top-1/2 border-t-4 border-dashed border-white/85 md:inset-x-auto md:inset-y-0 md:left-1/2 md:border-l-4 md:border-t-0"
-        />
-        <span className="relative flex items-center gap-3 bg-court px-3 py-1 text-center font-bold leading-snug md:flex-col md:px-0 md:py-4">
-          <Star className="size-5 flex-none text-gold md:size-7" />
+      <li className="relative">
+        <div aria-hidden className="net -mx-3 h-10 sm:-mx-6 sm:h-12" />
+        <p className="flex items-center gap-3 px-5 pt-5 text-lg font-bold sm:px-10 sm:pt-7">
+          <Ball className="size-6 flex-none" />
           {t.drive}
-        </span>
+        </p>
       </li>
       <Half {...t.classes} />
     </ol>
@@ -27,12 +23,11 @@ export default function CampMorning({ t }: { t: Copy["morning"] }) {
 
 function Half({ time, title, body }: { time: string; title: string; body: string }) {
   return (
-    <li className="px-2 py-4 sm:px-5 sm:py-8">
-      {/* Singles sidelines */}
-      <div className="h-full border-y-2 border-white/40 px-4 py-6 sm:py-10">
-        <p className="font-display text-section font-extrabold tabular-nums">{time}</p>
-        <h3 className="mt-1 text-2xl text-on-court">{title}</h3>
-        <p className="mt-3 max-w-[42ch] text-lg leading-relaxed text-on-court">{body}</p>
+    <li className="grid gap-x-10 gap-y-3 px-5 py-8 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-end">
+      <p className="font-display text-title font-extrabold tabular-nums">{time}</p>
+      <div>
+        <h3 className="text-3xl">{title}</h3>
+        <p className="mt-2 max-w-[56ch] text-lg leading-relaxed text-on-court">{body}</p>
       </div>
     </li>
   );

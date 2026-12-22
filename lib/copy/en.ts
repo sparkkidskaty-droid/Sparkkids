@@ -50,7 +50,6 @@ export const en = {
     switchLang: "中文",
   },
   footer: {
-    line: "Come try something new.",
     about:
       "Spark Kids runs low-cost sports and learning camps in Katy, Texas.",
     legal: "Spark Kids. A registered nonprofit organization.",
@@ -75,9 +74,9 @@ export const en = {
     },
   },
   home: {
-    titleBefore: "Every kid deserves a shot at ",
-    titleMarked: "sports and learning.",
-    titleAfter: "",
+    titleBefore: "Every kid deserves a shot at sports and ",
+    titleLast: "learning",
+    titleStop: ".",
     intro:
       "We run low-cost camps in Katy, Texas. Kids play tennis, run, and take hands-on classes in one morning, and families find out what their child likes without paying full price for each.",
     signup: "Sign up for camp",

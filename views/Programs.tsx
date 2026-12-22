@@ -11,9 +11,7 @@ export default function Programs({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="programs">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
-      </div>
+      <PageHeading title={t.title} intro={t.intro} />
 
       <NextCamp lang={lang} />
 

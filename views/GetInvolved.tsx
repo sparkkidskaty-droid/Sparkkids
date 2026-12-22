@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import { buttonOutline, PAGE, PageHeading } from "@/components/ui";
+import { buttonPrimary, PAGE, PageHeading } from "@/components/ui";
 import { copy, href, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
 
@@ -10,8 +10,8 @@ export default function GetInvolved({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="getInvolved">
-      <div className={PAGE}>
-        <PageHeading title={t.title} intro={t.intro} />
+      <PageHeading title={t.title} intro={t.intro} />
+      <div className={`${PAGE} pt-12 sm:pt-16`}>
         <ul className="border-t-2 border-ink">
           {t.ways.map((way) => (
             <li
@@ -26,7 +26,7 @@ export default function GetInvolved({ lang }: { lang: Lang }) {
               </div>
               <Link
                 href={`${href(lang, "contact")}?topic=${way.topic}`}
-                className={`${buttonOutline} md:min-w-56`}
+                className={`${buttonPrimary} md:min-w-56`}
               >
                 {way.cta}
               </Link>

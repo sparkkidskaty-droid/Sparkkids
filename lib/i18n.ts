@@ -1,13 +1,28 @@
-import { cookies } from "next/headers";
-import { dictionaries, type Dict, type Lang } from "./translations";
+import { en } from "./copy/en";
+import { zh } from "./copy/zh";
 
-export type { Dict, Lang } from "./translations";
+export type Lang = "en" | "zh";
+export type Copy = typeof en;
 
-export async function getLang(): Promise<Lang> {
-  const store = await cookies();
-  return store.get("lang")?.value === "zh" ? "zh" : "en";
-}
+export const copy: Record<Lang, Copy> = { en, zh };
 
-export function dict(lang: Lang): Dict {
-  return dictionaries[lang];
+export const SITE_URL = "https://www.sparkkids.org";
+
+/** Every public page, by its English path. Chinese lives at the same path under /zh. */
+export const PATHS = {
+  home: "/",
+  about: "/about",
+  team: "/team",
+  programs: "/programs",
+  gallery: "/gallery",
+  getInvolved: "/get-involved",
+  contact: "/contact",
+} as const;
+
+export type PageKey = keyof typeof PATHS;
+
+export function href(lang: Lang, page: PageKey): string {
+  const path = PATHS[page];
+  if (lang === "en") return path;
+  return path === "/" ? "/zh" : `/zh${path}`;
 }

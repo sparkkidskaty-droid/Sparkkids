@@ -1,53 +1,133 @@
 @import "tailwindcss";
 
+/* Chinese falls through to the reader's own system font: no extra download. */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-baloo), ui-rounded, sans-serif;
+  --font-sans:
+    var(--font-body), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-display:
+    var(--font-headline), "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
+    sans-serif;
 }
 
+/* Every color, size and corner the site uses. Add here, not in components.
+   Navy and orange come from the logo, court blue from the camp courts. */
 @theme {
-  /* Spark Kids brand palette — navy + orange sampled from the real logo
-     (public/brand/spark_kids_horizontal.png), on warm cream. */
-  --color-cream: #fdf9f0;
-  --color-cream-dark: #f3ead4;
+  --color-*: initial;
+  --color-white: #ffffff;
   --color-ink: #14213d;
-  --color-ink-soft: #4c5875;
+  --color-ink-soft: #46536f;
+  --color-line: #d3dcea;
+  --color-wash: #edf3fa;
+  --color-court: #1f5c99;
+  --color-on-court: #e3eefa;
   --color-spark: #ff6b1a;
-  --color-spark-deep: #dd5410;
-  --color-court: #c7e02e;
-  --color-court-deep: #8fa813;
-  --color-sky: #2f9bb0;
+  --color-spark-bright: #ff8a47;
+  --color-link: #a83a00;
+  --color-gold: #f2b63c;
+  --color-error: #b3202c;
 
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-fade-up: fade-up 0.7s ease-out both;
+  --radius-*: initial;
+  --radius-control: 8px;
+  --radius-photo: 10px;
+
+  --text-hero: clamp(2.375rem, 12vw, 5rem);
+  --text-hero--line-height: 0.96;
+  --text-title: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
+  --text-title--line-height: 1;
+  --text-section: clamp(2rem, 1.6rem + 1.6vw, 2.875rem);
+  --text-section--line-height: 1.05;
+  --text-lede: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lede--line-height: 1.55;
+
+  --container-page: 76rem;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(var(--shape-r, 0deg)) scale(1);
-  }
-  50% {
-    transform: translate(12px, -16px) rotate(var(--shape-r, 0deg)) scale(1.05);
+/* From 1024px the headline shares the row with the photo, so it grows slower. */
+@media (width >= 64rem) {
+  :root {
+    --text-hero: min(6.2vw, 5rem);
   }
 }
 
-@keyframes fade-up {
+::selection {
+  background: var(--color-spark);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-spark);
+  outline-offset: 3px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    accent-color: var(--color-court);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.015em;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
+/* Chinese headings need more line height and no negative tracking, and should
+   break at punctuation instead of inside a word. Outside the layers so it wins
+   over the text-* utilities. */
+:lang(zh) :is(h1, h2, h3) {
+  line-height: 1.2;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* The hand-drawn stroke under the home headline. */
+.marker {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.marker svg {
+  position: absolute;
+  left: -1%;
+  bottom: -0.2em;
+  width: 102%;
+  height: 0.26em;
+  overflow: visible;
+  pointer-events: none;
+  animation: marker-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards;
+}
+
+@keyframes marker-draw {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    clip-path: inset(-50% 100% -50% -2%);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(-50% -2% -50% -2%);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  .marker svg {
+    animation: none;
+  }
 }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+/* The menu button swaps its icon when the mobile menu is open. */
+summary::-webkit-details-marker {
+  display: none;
 }

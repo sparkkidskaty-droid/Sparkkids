@@ -1,4 +1,4 @@
-// Supabase Edge Function: run when someone submits the camp interest form
+// Supabase Edge Function: run when someone submits the contact form
 // (INSERT into public.camp_interest, via a Database Webhook).
 //
 // Does three things:
@@ -28,28 +28,45 @@ const esc = (s: unknown) =>
     .replace(/"/g, "&quot;");
 
 function parentEmail(r: Record<string, unknown>, lang: string) {
+  const isCamp = Boolean(r.camper_name);
   if (lang === "zh") {
-    return {
-      subject: `已收到您为 ${esc(r.camper_name)} 的报名！`,
-      html: `
-        <h2>报名已收到 ✅</h2>
+    return isCamp
+      ? {
+          subject: `已将 ${r.camper_name} 加入 Spark Kids 营地名单`,
+          html: `
         <p>${esc(r.parent_name)} 您好，</p>
-        <p>感谢您为 <strong>${esc(r.camper_name)}</strong>（${Number(r.camper_age)} 岁）报名 Spark Kids！</p>
-        <p>我们会尽快与您联系，告知夏令营的详细安排。如有任何问题，请直接回复此邮件。</p>
-        <p>— Spark Kids</p>
+        <p>我们已将 <strong>${esc(r.camper_name)}</strong>（${Number(r.camper_age)} 岁）加入 Spark Kids 营地名单。</p>
+        <p>下一期营地日期确定后，我们会发邮件通知您。如有问题，请直接回复此邮件。</p>
+        <p>Spark Kids</p>
       `,
-    };
+        }
+      : {
+          subject: "Spark Kids 已收到您的留言",
+          html: `
+        <p>${esc(r.parent_name)} 您好，</p>
+        <p>谢谢您联系我们。我们已收到您的留言，会尽快用邮件回复。</p>
+        <p>Spark Kids</p>
+      `,
+        };
   }
-  return {
-    subject: `We got your Spark Kids signup for ${esc(r.camper_name)}!`,
-    html: `
-      <h2>Signup received ✅</h2>
+  return isCamp
+    ? {
+        subject: `${r.camper_name} is on the Spark Kids camp list`,
+        html: `
       <p>Hi ${esc(r.parent_name)},</p>
-      <p>Thanks for signing <strong>${esc(r.camper_name)}</strong> (age ${Number(r.camper_age)}) up for Spark Kids!</p>
-      <p>We'll be in touch soon with camp details. Questions? Just reply to this email.</p>
-      <p>— Spark Kids</p>
+      <p>We've added <strong>${esc(r.camper_name)}</strong> (age ${Number(r.camper_age)}) to the Spark Kids camp list.</p>
+      <p>We'll email you when the next camp has dates. Questions? Just reply to this email.</p>
+      <p>Spark Kids</p>
     `,
-  };
+      }
+    : {
+        subject: "Spark Kids got your message",
+        html: `
+      <p>Hi ${esc(r.parent_name)},</p>
+      <p>Thanks for writing to us. We got your message and will reply by email soon.</p>
+      <p>Spark Kids</p>
+    `,
+      };
 }
 
 Deno.serve(async (req) => {
@@ -73,13 +90,15 @@ Deno.serve(async (req) => {
       const { error } = await resend.emails.send({
         from: FROM,
         to: notifyEmails,
-        subject: `New camp signup: ${r.camper_name}`,
+        subject: r.camper_name
+          ? `New camp signup: ${r.camper_name}`
+          : `New message (${r.topic}) from ${r.parent_name}`,
         html: `
-          <h2>New Spark Kids camp interest</h2>
-          <p><strong>Parent:</strong> ${esc(r.parent_name)}</p>
+          <h2>${r.camper_name ? "New camp signup" : `New message: ${esc(r.topic)}`}</h2>
+          <p><strong>Name:</strong> ${esc(r.parent_name)}</p>
           <p><strong>Email:</strong> ${esc(r.parent_email)}</p>
           <p><strong>Phone:</strong> ${esc(r.parent_phone ?? "—")}</p>
-          <p><strong>Camper:</strong> ${esc(r.camper_name)} (age ${esc(r.camper_age)})</p>
+          ${r.camper_name ? `<p><strong>Camper:</strong> ${esc(r.camper_name)} (age ${esc(r.camper_age)})</p>` : ""}
           <p><strong>Notes:</strong> ${esc(r.notes ?? "—")}</p>
           <p><strong>Language:</strong> ${lang === "zh" ? "中文 (Chinese)" : "English"}</p>
         `,

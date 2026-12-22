@@ -4,6 +4,10 @@ Runs on every INSERT into `public.camp_interest` (wired via a Database
 Webhook). It emails the camp inbox, emails the parent a confirmation in
 their language, and optionally appends the row to a Google Sheet.
 
+The `topic` column (migration 0003) says what the message is about: `camp`
+signups have a camper, while `donate`, `sponsor`, `volunteer` and `question`
+messages don't. Redeploy this function after running that migration.
+
 ## Secrets
 
 Set in Supabase → Edge Functions → Secrets:
@@ -23,7 +27,7 @@ and change `FROM` in `index.ts` to e.g. `Spark Kids <signups@yourdomain.org>`.
 ## Google Sheets setup (free, no paid tools)
 
 1. Create a Google Sheet (sheets.new) and name the first row's columns:
-   `created_at, parent_name, parent_email, parent_phone, camper_name, camper_age, lang, notes`.
+   `created_at, parent_name, parent_email, parent_phone, camper_name, camper_age, lang, notes, topic`.
 2. Extensions → Apps Script. Delete the default code and paste:
 
 ```javascript
@@ -39,7 +43,8 @@ function doPost(e) {
     r.camper_name || "",
     r.camper_age || "",
     r.lang || "en",
-    r.notes || ""
+    r.notes || "",
+    r.topic || "camp"
   ]);
   return ContentService.createTextOutput("ok");
 }

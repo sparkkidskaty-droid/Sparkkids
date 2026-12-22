@@ -1,0 +1,55 @@
+import Image from "next/image";
+import Link from "next/link";
+import Shell from "@/components/Shell";
+import { buttonPrimary, PAGE, PageHeading } from "@/components/ui";
+import { copy, href, type Lang } from "@/lib/i18n";
+import { photos } from "@/lib/photos";
+
+// Display order. Add a bio under team.bios in lib/copy (both languages).
+const TEAM = ["Benson", "William", "Alex", "Mathew", "Daniel"];
+
+export default function Team({ lang }: { lang: Lang }) {
+  const t = copy[lang].team;
+
+  return (
+    <Shell lang={lang} page="team">
+      <div className={PAGE}>
+        <PageHeading title={t.title} intro={t.intro} />
+        <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
+          <ul className="border-t-2 border-ink lg:col-span-6">
+            {TEAM.map((name) => (
+              <li key={name} className="border-b border-line py-5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2 className="text-section">{name}</h2>
+                  <p className="text-ink-soft">{t.role}</p>
+                </div>
+                {t.bios[name] ? (
+                  <p className="mt-2 max-w-[50ch] text-lg text-ink-soft">{t.bios[name]}</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <Image
+            src={photos.courtDrill}
+            alt={t.photoAlt}
+            sizes="(min-width: 1024px) 60rem, 100vw"
+            className="aspect-[4/3] rounded-photo object-cover lg:col-span-6 lg:aspect-auto lg:h-full"
+          />
+        </div>
+      </div>
+
+      <section className="bg-wash">
+        <div className={`${PAGE} py-16 sm:py-20`}>
+          <h2 className="text-section">{t.joinTitle}</h2>
+          <p className="mt-4 max-w-[60ch] text-lede text-ink-soft">{t.joinBody}</p>
+          <Link
+            href={`${href(lang, "contact")}?topic=volunteer`}
+            className={`${buttonPrimary} mt-7`}
+          >
+            {t.joinCta}
+          </Link>
+        </div>
+      </section>
+    </Shell>
+  );
+}

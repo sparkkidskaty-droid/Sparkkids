@@ -1,0 +1,32 @@
+import campPhoto from "@/assets/photos/camp-photo.jpg";
+import characterMap from "@/assets/photos/character-map.jpg";
+import classDiscussion from "@/assets/photos/class-discussion.jpg";
+import courtDrill from "@/assets/photos/court-drill.jpg";
+import courtGroup from "@/assets/photos/court-group.jpg";
+import courtHuddle from "@/assets/photos/court-huddle.jpg";
+import courtLines from "@/assets/photos/court-lines.jpg";
+import firstSwing from "@/assets/photos/first-swing.jpg";
+import laptopsClose from "@/assets/photos/laptops-close.jpg";
+import laptopsWide from "@/assets/photos/laptops-wide.jpg";
+import readingCheck from "@/assets/photos/reading-check.jpg";
+import readingTable from "@/assets/photos/reading-table.jpg";
+import tableGroup from "@/assets/photos/table-group.jpg";
+import writingHelp from "@/assets/photos/writing-help.jpg";
+
+// Strip location data before adding a photo (see CLAUDE.md, "Photos").
+export const photos = {
+  campPhoto,
+  characterMap,
+  classDiscussion,
+  courtDrill,
+  courtGroup,
+  courtHuddle,
+  courtLines,
+  firstSwing,
+  laptopsClose,
+  laptopsWide,
+  readingCheck,
+  readingTable,
+  tableGroup,
+  writingHelp,
+};

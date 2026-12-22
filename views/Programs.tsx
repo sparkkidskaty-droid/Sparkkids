@@ -2,7 +2,7 @@ import Image from "next/image";
 import CampMorning from "@/components/CampMorning";
 import NextCamp from "@/components/NextCamp";
 import Shell from "@/components/Shell";
-import { PAGE, PageHeading } from "@/components/ui";
+import { PAGE, PageHeading, PANEL } from "@/components/ui";
 import { copy, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
 
@@ -17,11 +17,11 @@ export default function Programs({ lang }: { lang: Lang }) {
 
       <section className={`${PAGE} grid gap-x-14 gap-y-8 py-16 sm:py-20 lg:grid-cols-12`}>
         <h2 className="text-section lg:col-span-4">{t.factsTitle}</h2>
-        <dl className="border-t-2 border-ink text-lg lg:col-span-8">
+        <dl className="text-lg lg:col-span-8">
           {t.facts.map((fact) => (
             <div
               key={fact.label}
-              className="grid gap-x-6 border-b border-line py-4 sm:grid-cols-[8rem_1fr]"
+              className="rise grid gap-x-6 border-b border-line last:border-b-0 py-4 sm:grid-cols-[8rem_1fr]"
             >
               <dt className="text-ink-soft">{fact.label}</dt>
               <dd className="font-bold">{fact.value}</dd>
@@ -30,10 +30,10 @@ export default function Programs({ lang }: { lang: Lang }) {
         </dl>
       </section>
 
-      <section className="bg-court py-16 text-white sm:py-20">
+      <section className={`${PANEL} overflow-x-clip bg-court py-16 text-white sm:py-20`}>
         <div className={PAGE}>
           <h2 className="text-section">{t.dayTitle}</h2>
-          <div className="mt-8">
+          <div className="rise mt-8">
             <CampMorning t={copy[lang].morning} />
           </div>
         </div>
@@ -59,16 +59,16 @@ export default function Programs({ lang }: { lang: Lang }) {
           src={photos.readingTable}
           alt={t.classesAlt}
           sizes="(min-width: 1024px) 36rem, 100vw"
-          className="rounded-photo lg:col-span-6"
+          className="rise rounded-photo lg:col-span-6"
         />
       </section>
 
-      <section className="bg-wash">
+      <section className={`${PANEL} mb-2 bg-wash sm:mb-4`}>
         <div className={`${PAGE} grid gap-x-14 gap-y-8 py-16 sm:py-20 lg:grid-cols-12`}>
           <h2 className="text-section lg:col-span-4">{t.faqTitle}</h2>
           <dl className="space-y-7 lg:col-span-8">
             {t.faq.map((item) => (
-              <div key={item.q}>
+              <div key={item.q} className="rise">
                 <dt className="font-display text-2xl font-extrabold">{item.q}</dt>
                 <dd className="mt-1 max-w-[62ch] text-lg leading-relaxed text-ink-soft">
                   {item.a}

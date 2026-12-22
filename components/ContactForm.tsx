@@ -64,7 +64,7 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
   if (state?.success) {
     const camp = state.success === "camp";
     return (
-      <div role="status" className="border-t-4 border-spark pt-6">
+      <div role="status" className="rounded-photo bg-wash p-6 sm:p-8">
         <h2 className="text-section">{camp ? t.successCampTitle : t.successMessageTitle}</h2>
         <p className="mt-2 text-lede text-ink-soft">
           {camp ? t.successCampBody : t.successMessageBody}

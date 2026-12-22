@@ -12,11 +12,11 @@ export default function GetInvolved({ lang }: { lang: Lang }) {
     <Shell lang={lang} page="getInvolved">
       <PageHeading title={t.title} intro={t.intro} />
       <div className={`${PAGE} pt-12 sm:pt-16`}>
-        <ul className="border-t-2 border-ink">
+        <ul>
           {t.ways.map((way) => (
             <li
               key={way.topic}
-              className="grid items-center gap-x-10 gap-y-5 border-b border-line py-8 md:grid-cols-[1fr_auto]"
+              className="rise grid items-center gap-x-10 gap-y-5 border-b border-line py-8 first:pt-0 md:grid-cols-[1fr_auto]"
             >
               <div>
                 <h2 className="text-section">{way.title}</h2>
@@ -38,7 +38,7 @@ export default function GetInvolved({ lang }: { lang: Lang }) {
           src={photos.courtLines}
           alt={t.photoAlt}
           sizes="(min-width: 1216px) 72rem, 100vw"
-          className="my-16 aspect-[16/9] rounded-photo object-cover md:aspect-[21/9]"
+          className="rise my-16 aspect-[16/9] rounded-photo object-cover md:aspect-[21/9]"
         />
       </div>
     </Shell>

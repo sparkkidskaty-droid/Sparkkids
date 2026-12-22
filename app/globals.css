@@ -28,8 +28,11 @@
   --color-error: #b3202c;
 
   --radius-*: initial;
-  --radius-control: 4px;
-  --radius-photo: 2px;
+  --radius-control: 14px;
+  --radius-photo: 22px;
+  --radius-panel: 32px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --text-hero: clamp(2.625rem, 8.1vw, 6.375rem);
   --text-hero--line-height: 0.92;
@@ -67,9 +70,8 @@
     text-wrap: balance;
   }
 
-  /* Set like the back of a jersey. */
-  h1,
-  h2 {
+  /* Page titles are set like the back of a jersey. */
+  h1 {
     text-transform: uppercase;
     letter-spacing: -0.005em;
   }
@@ -90,7 +92,7 @@
   overflow-wrap: anywhere;
 }
 
-/* The site's one animation. A big tennis ball flies in, bounces twice on the
+/* Home's animation. A big tennis ball flies in, bounces twice on the
    white court line under the Home headline, then hops up and shrinks into the
    headline's full stop. Each wrapper moves one thing (across, height, squash,
    spin) on the same clock, so the bounces stay in step with .court-shake. */
@@ -101,7 +103,11 @@
   color: transparent;
   /* From the full stop down to the court line. */
   --line: calc(0.17em + 1.75rem + 4px);
-  --travel: -75vw;
+  --travel: -70vw;
+}
+
+:lang(zh) .ball-stop {
+  --travel: -62vw;
 }
 
 @media (width >= 40rem) {
@@ -112,7 +118,11 @@
 
 @media (width >= 64rem) {
   .ball-stop {
-    --travel: -85vw;
+    --travel: max(-85vw, -80rem);
+  }
+
+  :lang(zh) .ball-stop {
+    --travel: max(-70vw, -56rem);
   }
 }
 
@@ -250,8 +260,113 @@
   }
 }
 
+/* Inner pages: a big ball drops in beside the title, bounces lower each time
+   and settles on the bottom edge. Heights are in ball sizes, so phones get a
+   smaller bounce. */
+.ball-drop span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-drop {
+    animation: drop-x 2.8s 0.25s cubic-bezier(0.2, 0.5, 0.4, 1) backwards;
+  }
+
+  .ball-drop span {
+    animation: drop-y 2.8s 0.25s linear backwards;
+  }
+
+  .ball-drop svg {
+    animation: drop-spin 2.8s 0.25s cubic-bezier(0.2, 0.5, 0.4, 1) backwards;
+  }
+
+  .title-in > :not(.ball-drop) {
+    animation: rise 0.8s var(--ease-out) backwards;
+  }
+
+  .title-in > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes drop-x {
+  from {
+    transform: translateX(-320%);
+  }
+}
+
+@keyframes drop-spin {
+  from {
+    transform: rotate(-540deg);
+  }
+}
+
+@keyframes drop-y {
+  0% {
+    transform: translateY(-600%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  28% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  45% {
+    transform: translateY(-130%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  62% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  73% {
+    transform: translateY(-48%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  84% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  92% {
+    transform: translateY(-14%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+/* Scrolling eases photos and blocks up into place and pulls the net across.
+   Browsers without scroll timelines, and print, just show the finished page. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 15rem;
+    }
+
+    .net {
+      transform-origin: left;
+      animation: net-across var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 45%;
+    }
+  }
+}
+
+@keyframes net-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* The tennis net: white tape along the top, mesh below. */
 .net {
+  border-radius: 6px;
   border-top: 7px solid #ffffff;
   background:
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1.5px, transparent 1.5px 11px),

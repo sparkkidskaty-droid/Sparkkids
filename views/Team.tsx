@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import { buttonPrimary, PAGE, PageHeading } from "@/components/ui";
+import { buttonPrimary, PAGE, PageHeading, PANEL } from "@/components/ui";
 import { copy, href, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
 
@@ -16,9 +16,9 @@ export default function Team({ lang }: { lang: Lang }) {
       <PageHeading title={t.title} intro={t.intro} />
       <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
-          <ul className="border-t-2 border-ink lg:col-span-6">
+          <ul className="lg:col-span-6">
             {TEAM.map((name) => (
-              <li key={name} className="border-b border-line py-5">
+              <li key={name} className="rise border-b border-line py-5 last:border-b-0">
                 <div className="flex items-baseline justify-between gap-4">
                   <h2 className="text-section">{name}</h2>
                   <p className="text-ink-soft">{t.role}</p>
@@ -33,12 +33,12 @@ export default function Team({ lang }: { lang: Lang }) {
             src={photos.courtDrill}
             alt={t.photoAlt}
             sizes="(min-width: 1024px) 60rem, 100vw"
-            className="aspect-[4/3] rounded-photo object-cover lg:col-span-6 lg:aspect-auto lg:h-full"
+            className="rise aspect-[4/3] rounded-photo object-cover lg:col-span-6 lg:aspect-auto lg:h-full"
           />
         </div>
       </div>
 
-      <section className="bg-wash">
+      <section className={`${PANEL} mb-2 bg-wash sm:mb-4`}>
         <div className={`${PAGE} py-16 sm:py-20`}>
           <h2 className="text-section">{t.joinTitle}</h2>
           <p className="mt-4 max-w-[60ch] text-lede text-ink-soft">{t.joinBody}</p>

@@ -37,9 +37,10 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 
 - Goal: does not look AI-made. No card grids, pills, small labels above headings, gradients or filler text. Photos of real camps lead.
 - It must also not look like NextVox, the owner's other site. An earlier version was rejected for that. Do not bring back: hand-drawn underline, four-point star, text-left/photo-right hero, filled and outline button pair, pale blue sections, navy footer with a tagline, scrolling strip.
-- The idea is a real tennis court: green surround (header, page titles, footer), blue court, thick white painted lines, uppercase jersey headings, camp-shirt orange for buttons.
+- The idea is a real tennis court: green surround (header, page titles, footer), blue court, thick white painted lines, uppercase jersey page titles, camp-shirt orange for buttons.
 - Signature piece: the camp morning drawn as a court with a net (`CampMorning`).
-- One animation on the whole site, on purpose: on Home a big tennis ball bounces off the court line and becomes the headline's full stop. The owner tried small ball animations in several places and chose one slow, noticeable moment instead. Do not add more. CSS only, off under reduced motion.
+- Soft, not boxy (owner's request): sections are rounded panels (`PANEL`) with a gap around them, photos and buttons are rounded, and there are no heavy rules. Only the h1 is uppercase.
+- Motion on every page, slow and noticeable, always the same tennis ball. Home: a big ball bounces off the court line and becomes the headline's full stop. Other pages: a big ball drops in beside the title (`PageHeading`). `.rise` eases blocks up on scroll and the net stretches across. CSS only, transform and opacity only, off under reduced motion. The owner disliked many small ball animations.
 - Colors, type sizes and corners are only the tokens in `app/globals.css`; Tailwind's default colors and radii are switched off.
 - Text on orange is navy. White on orange fails contrast.
 - Chinese headings only break at punctuation. Put a `\u200b` in the copy where another break is wanted.

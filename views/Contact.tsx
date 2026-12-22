@@ -20,7 +20,7 @@ export default function Contact({ lang }: { lang: Lang }) {
             <h2 className="text-3xl">{t.wechatTitle}</h2>
             <p className="mt-1 text-lg text-ink-soft">{t.wechatBody}</p>
             {/* Unoptimized keeps the code's edges sharp enough to scan. */}
-            <Image src={wechatQr} alt={t.wechatAlt} unoptimized className="mt-4 w-56" />
+            <Image src={wechatQr} alt={t.wechatAlt} unoptimized className="mt-4 w-56 rounded-photo" />
           </aside>
         </div>
       </div>

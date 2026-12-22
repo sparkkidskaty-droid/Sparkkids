@@ -7,7 +7,7 @@ import { Ball } from "./ui";
  */
 export default function CampMorning({ t }: { t: Copy["morning"] }) {
   return (
-    <ol className="border-4 border-white bg-court text-white">
+    <ol className="rounded-photo border-4 border-white bg-court text-white">
       <Half {...t.sports} />
       <li className="relative">
         <div aria-hidden className="net -mx-3 h-10 sm:-mx-6 sm:h-12" />

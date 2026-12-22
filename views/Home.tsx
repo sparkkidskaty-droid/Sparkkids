@@ -3,7 +3,7 @@ import Link from "next/link";
 import CampMorning from "@/components/CampMorning";
 import NextCamp from "@/components/NextCamp";
 import Shell from "@/components/Shell";
-import { Ball, buttonPrimary, PAGE, textLink } from "@/components/ui";
+import { Ball, buttonPrimary, PAGE, PANEL, textLink } from "@/components/ui";
 import { copy, href, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
 
@@ -15,7 +15,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
   return (
     <Shell lang={lang} page="home">
-      <section className="overflow-x-clip bg-green text-white">
+      <section className="overflow-x-clip rounded-b-panel bg-green pb-5 text-white sm:pb-8">
         <div className={`${PAGE} relative z-10 pt-8 sm:pt-10`}>
           <h1 className="text-hero">
             {t.titleBefore}
@@ -36,7 +36,7 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
         {/* The court: a photo of ours above the line, the pitch and buttons below it. */}
         <div className={`${PAGE} mt-7 sm:mt-9`}>
-          <div className="court-shake border-4 border-b-0 border-white bg-court">
+          <div className="court-shake overflow-clip rounded-panel border-4 border-white bg-court">
             <Image
               src={photos.courtLines}
               alt={t.heroAlt}
@@ -62,7 +62,7 @@ export default function Home({ lang }: { lang: Lang }) {
       <NextCamp lang={lang} />
 
       <section className="py-16 sm:py-24">
-        <div className={`${PAGE} grid gap-x-14 gap-y-6 lg:grid-cols-12`}>
+        <div className={`${PAGE} rise grid gap-x-14 gap-y-6 lg:grid-cols-12`}>
           <h2 className="text-title lg:col-span-5">{t.whyTitle}</h2>
           <div className="lg:col-span-7">
             {t.why.map((p) => (
@@ -77,11 +77,11 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="overflow-x-clip bg-court py-16 text-white sm:py-24">
+      <section className={`${PANEL} overflow-x-clip bg-court py-16 text-white sm:py-24`}>
         <div className={PAGE}>
           <h2 className="text-title">{t.morningTitle}</h2>
           <p className="mt-4 max-w-[60ch] text-lede text-on-court">{t.morningIntro}</p>
-          <div className="mt-9">
+          <div className="rise mt-9">
             <CampMorning t={copy[lang].morning} />
           </div>
           <Link href={href(lang, "programs")} className={`${lightLink} mt-7 inline-block`}>
@@ -90,24 +90,24 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* Two camp photos edge to edge, one from each half of the morning. */}
-      <div className="grid sm:grid-cols-[3fr_2fr]">
+      {/* Two camp photos side by side, one from each half of the morning. */}
+      <div className="mx-2 mt-2 grid gap-2 sm:mx-4 sm:mt-4 sm:grid-cols-[3fr_2fr] sm:gap-4">
         <Image
           src={photos.courtDrill}
           alt={t.courtAlt}
           sizes="(min-width: 640px) 60vw, 100vw"
-          className="h-full object-cover"
+          className="rise h-full rounded-panel object-cover"
         />
         <Image
           src={photos.characterMap}
           alt={t.classAlt}
           sizes="(min-width: 640px) 60vw, 100vw"
-          className="h-full object-cover"
+          className="rise h-full rounded-panel object-cover"
         />
       </div>
 
       <section className="py-16 sm:py-24">
-        <div className={`${PAGE} grid gap-x-14 gap-y-6 lg:grid-cols-12`}>
+        <div className={`${PAGE} rise grid gap-x-14 gap-y-6 lg:grid-cols-12`}>
           <h2 className="text-title lg:col-span-7">{t.helpTitle}</h2>
           <div className="lg:col-span-5">
             <p className="max-w-[52ch] text-lede text-ink-soft">{t.helpBody}</p>

@@ -29,7 +29,7 @@ export default function Gallery({ lang }: { lang: Lang }) {
         alt={t.alts[keys[0]]}
         preload={first}
         sizes="(min-width: 1216px) 72rem, 100vw"
-        className="mb-4 w-full rounded-photo"
+        className="rise mb-4 w-full rounded-photo"
       />
       <div className="gap-4 sm:columns-2">
         {keys.slice(1).map((key) => (
@@ -38,7 +38,7 @@ export default function Gallery({ lang }: { lang: Lang }) {
             src={photos[key]}
             alt={t.alts[key]}
             sizes="(min-width: 1216px) 36rem, (min-width: 640px) 50vw, 100vw"
-            className="mb-4 break-inside-avoid rounded-photo"
+            className="rise mb-4 break-inside-avoid rounded-photo"
           />
         ))}
       </div>

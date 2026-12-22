@@ -65,7 +65,7 @@ export default function Shell({
             {languageLink}
             <Link
               href={href(lang, "contact")}
-              className="hidden min-h-11 items-center rounded-control bg-spark px-5 font-display text-xl font-extrabold text-ink transition-colors hover:bg-spark-bright min-[400px]:inline-flex"
+              className="hidden min-h-11 items-center rounded-control bg-spark px-5 font-display text-xl font-extrabold text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-spark-bright active:scale-[0.97] min-[400px]:inline-flex"
             >
               {t.nav.signup}
             </Link>
@@ -88,7 +88,7 @@ export default function Shell({
               </summary>
               <nav
                 aria-label={t.nav.label}
-                className={`${PAGE} absolute inset-x-0 top-full grid grid-cols-2 gap-x-6 gap-y-1 border-t border-white/20 bg-green pb-6 pt-4 text-2xl shadow-[0_16px_24px_-12px_rgb(20_33_61/0.5)]`}
+                className={`${PAGE} absolute inset-x-0 top-full grid grid-cols-2 gap-x-6 gap-y-1 rounded-b-panel bg-green pb-6 pt-4 text-2xl shadow-[0_16px_24px_-12px_rgb(20_33_61/0.5)]`}
               >
                 {links}
               </nav>
@@ -101,7 +101,7 @@ export default function Shell({
         {children}
       </main>
 
-      <footer className="bg-green text-on-court">
+      <footer className="rounded-t-panel bg-green text-on-court">
         <div className={`${PAGE} pb-10 pt-12`}>
           <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-7">
             <Image src={logo} alt="" className="h-16 w-auto" sizes="160px" />
@@ -118,7 +118,7 @@ export default function Shell({
               ))}
             </ul>
           </div>
-          <p className="mt-10 border-t-4 border-white pt-5">
+          <p className="mt-10 border-t-2 border-white/30 pt-5">
             {t.footer.about} &copy; {new Date().getFullYear()} {t.footer.legal}
           </p>
         </div>

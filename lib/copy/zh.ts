@@ -144,7 +144,8 @@ export const zh: Copy = {
     role: "联合创始人",
     bios: {
       Alex: "科学奥林匹克（Science Olympiad）队长，带领队友参加比赛和动手制作项目。热爱科学，喜欢探索未知。",
-      Matthew: "担任网球教练，也教授不同的科目。",
+      Matthew:
+        "Spark Kids 联合创始人。Spark Kids 是一家非营利组织，致力于通过社区项目、体育活动和课业拓展，让更多孩子以实惠的费用参加体育运动、获得学习机会。",
       Daniel: "在球场上当教练，在教室里上课，也做了这个网站。",
     },
     joinTitle: "想和我们一起当教练或老师吗？",

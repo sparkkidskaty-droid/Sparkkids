@@ -154,7 +154,8 @@ export const en = {
     bios: {
       Alex:
         "Science Olympiad team captain who leads teammates in competitions and hands-on building events. Loves science and exploring the unknown.",
-      Matthew: "Coaches tennis and teaches different subjects.",
+      Matthew:
+        "Co-founder of Spark Kids, a nonprofit organization dedicated to expanding access to affordable youth sports and educational opportunities through community programs, athletic activities, and academic enrichment.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website.",
     } as Partial<Record<string, string>>,

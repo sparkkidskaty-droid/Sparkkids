@@ -154,7 +154,7 @@ export const en = {
     assistantRole: "Assistant teacher",
     bios: {
       William:
-        "Teaches Chinese and math, and jumps in to help with other classes whenever students need extra support. Breaks tough ideas down step by step so every student can build a strong foundation at their own pace. Wants every kid to feel supported, comfortable asking questions, and proud of their progress.",
+        "Teaches Chinese and math, and also jumps in to help out with other classes whenever students need extra support. William's goal is to make learning feel approachable, engaging, and stress-free, breaking tough ideas down step by step so every student can build a strong foundation at their own pace. Above all, William wants every kid to feel supported, comfortable asking questions, and proud of their progress.",
       Alex:
         "Science Olympiad team captain who leads teammates in competitions and hands-on building events. Loves science and exploring the unknown.",
       Matthew:

@@ -151,13 +151,17 @@ export const en = {
     title: "Five co-founders run every camp day.",
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
+    assistantRole: "Assistant teacher",
     bios: {
+      William:
+        "Teaches Chinese and math, and jumps in to help with other classes whenever students need extra support. Breaks tough ideas down step by step so every student can build a strong foundation at their own pace. Wants every kid to feel supported, comfortable asking questions, and proud of their progress.",
       Alex:
         "Science Olympiad team captain who leads teammates in competitions and hands-on building events. Loves science and exploring the unknown.",
       Matthew:
         "Coaches tennis and teaches different subjects. Co-founded Spark Kids, a nonprofit organization dedicated to expanding access to affordable youth sports and educational opportunities through community programs, athletic activities, and academic enrichment.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website.",
+      Ryan: "Helps out in class and teaches a little Chinese. Likes tennis, art and soccer.",
     } as Partial<Record<string, string>>,
     joinTitle: "Want to coach or teach with us?",
     joinBody:

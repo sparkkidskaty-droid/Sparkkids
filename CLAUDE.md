@@ -47,7 +47,7 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 
 ## Photos
 
-Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt text in both languages. Before adding one: remove its metadata (phone photos carry GPS), resize to 1920px or less, and check that every child shown has a photo release. Not all families gave one.
+Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt text in both languages. Before adding one: remove its metadata (phone photos carry GPS), resize to 1920px or less, and check that every child shown has a photo release. Not all families gave one. Co-founder portraits go in `portraits` (square, head and shoulders) and show beside the bio.
 
 ## Facts and decisions
 

@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import campPhoto from "@/assets/photos/camp-photo.jpg";
 import characterMap from "@/assets/photos/character-map.jpg";
 import classDiscussion from "@/assets/photos/class-discussion.jpg";
@@ -12,6 +13,7 @@ import readingCheck from "@/assets/photos/reading-check.jpg";
 import readingTable from "@/assets/photos/reading-table.jpg";
 import tableGroup from "@/assets/photos/table-group.jpg";
 import writingHelp from "@/assets/photos/writing-help.jpg";
+import teamAlex from "@/assets/photos/team-alex.jpg";
 
 // Strip location data before adding a photo (see CLAUDE.md, "Photos").
 export const photos = {
@@ -29,4 +31,9 @@ export const photos = {
   readingTable,
   tableGroup,
   writingHelp,
+};
+
+// Team portraits, by first name. Under 18s need a parent's OK.
+export const portraits: Partial<Record<string, StaticImageData>> = {
+  Alex: teamAlex,
 };

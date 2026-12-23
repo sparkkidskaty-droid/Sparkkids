@@ -3,7 +3,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { buttonPrimary, PAGE, PageHeading, PANEL } from "@/components/ui";
 import { copy, href, type Lang } from "@/lib/i18n";
-import { photos } from "@/lib/photos";
+import { photos, portraits } from "@/lib/photos";
 
 // Display order. Add a bio under team.bios in lib/copy (both languages).
 const TEAM = ["Benson", "William", "Alex", "Matthew", "Daniel"];
@@ -17,17 +17,31 @@ export default function Team({ lang }: { lang: Lang }) {
       <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
           <ul className="lg:col-span-6">
-            {TEAM.map((name) => (
-              <li key={name} className="rise border-b border-line py-5 last:border-b-0">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-section">{name}</h2>
-                  <p className="text-ink-soft">{t.role}</p>
-                </div>
-                {t.bios[name] ? (
-                  <p className="mt-2 max-w-[50ch] text-lg text-ink-soft">{t.bios[name]}</p>
-                ) : null}
-              </li>
-            ))}
+            {TEAM.map((name) => {
+              const portrait = portraits[name];
+              const bio = t.bios[name];
+              return (
+                <li key={name} className="rise border-b border-line py-5 last:border-b-0">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2 className="text-section">{name}</h2>
+                    <p className="text-ink-soft">{t.role}</p>
+                  </div>
+                  {portrait || bio ? (
+                    <div className="mt-2 flex items-start gap-5">
+                      {portrait ? (
+                        <Image
+                          src={portrait}
+                          alt={name}
+                          sizes="7rem"
+                          className="mt-1.5 size-24 shrink-0 rounded-photo object-cover sm:size-28"
+                        />
+                      ) : null}
+                      {bio ? <p className="max-w-[50ch] text-lg text-ink-soft">{bio}</p> : null}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
           <Image
             src={photos.courtDrill}

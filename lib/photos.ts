@@ -14,6 +14,8 @@ import readingTable from "@/assets/photos/reading-table.jpg";
 import tableGroup from "@/assets/photos/table-group.jpg";
 import writingHelp from "@/assets/photos/writing-help.jpg";
 import teamAlex from "@/assets/photos/team-alex.jpg";
+import teamMatthew from "@/assets/photos/team-matthew.jpg";
+import teamRyan from "@/assets/photos/team-ryan.jpg";
 
 // Strip location data before adding a photo (see CLAUDE.md, "Photos").
 export const photos = {
@@ -36,4 +38,6 @@ export const photos = {
 // Team portraits, by first name. Under 18s need a parent's OK.
 export const portraits: Partial<Record<string, StaticImageData>> = {
   Alex: teamAlex,
+  Matthew: teamMatthew,
+  Ryan: teamRyan,
 };

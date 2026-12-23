@@ -30,13 +30,13 @@ export default function Team({ lang }: { lang: Lang }) {
                     </p>
                   </div>
                   {portrait || bio ? (
-                    <div className="mt-2 flex items-start gap-5">
+                    <div className="mt-2 flow-root sm:flex sm:items-start sm:gap-5">
                       {portrait ? (
                         <Image
                           src={portrait}
                           alt={name}
                           sizes="7rem"
-                          className="mt-1.5 size-24 shrink-0 rounded-photo object-cover sm:size-28"
+                          className="float-left mt-1.5 mr-4 mb-1 size-24 shrink-0 rounded-photo object-cover sm:mr-0 sm:mb-0 sm:size-28"
                         />
                       ) : null}
                       {bio ? <p className="max-w-[50ch] text-lg text-ink-soft">{bio}</p> : null}

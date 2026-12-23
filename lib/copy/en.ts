@@ -152,6 +152,8 @@ export const en = {
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
     bios: {
+      Alex:
+        "Science Olympiad team captain who leads teammates in competitions and hands-on building events. Loves science and exploring the unknown.",
       Matthew: "Coaches tennis and teaches different subjects.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website.",

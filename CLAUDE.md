@@ -55,6 +55,7 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 - Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
 - Five co-founders. Lincy and Lydia (art teachers, one shared entry) and Ryan (assistant teacher) are not co-founders.
 - Donations are arranged by message. There is no payment link yet.
+- Winter camp is December 29 to 31, 2026, 8:00 AM to noon, but the start may move to 9:00. Price, ages and place are not final, and the registration form is not published, so do not link to it.
 - Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
 
 ## Still open

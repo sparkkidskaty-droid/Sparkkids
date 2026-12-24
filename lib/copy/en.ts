@@ -163,7 +163,8 @@ export const en = {
         "Coaches tennis and teaches different subjects. Co-\u2060founded Spark Kids, a nonprofit organization dedicated to expanding access to affordable youth sports and educational opportunities through community programs, athletic activities, and academic enrichment.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website in English and Chinese. Daniel helped start Spark Kids because the price should never be what stops a kid from trying a sport or a subject. The goal is for beginners to feel as welcome as kids who already play, and for every camper to leave better than they came.",
-      Ryan: "Helps out in class and teaches a little Chinese. Likes tennis, art and soccer.",
+      Ryan:
+        "Helps the teachers in class and is building the skills and experience to teach more on his own. Ryan also teaches a little Chinese. Outside of class, he loves sports, especially tennis and soccer, and he enjoys art too.",
     } as Partial<Record<string, string>>,
     joinTitle: "Want to coach or teach with us?",
     joinBody:

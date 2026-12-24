@@ -21,6 +21,7 @@ export default function Team({ lang }: { lang: Lang }) {
             {[...FOUNDERS, ...ASSISTANTS].map((name) => {
               const portrait = portraits[name];
               const bio = t.bios[name];
+              const note = t.portraitNotes[name];
               return (
                 <li key={name} className="rise border-b border-line py-5 last:border-b-0">
                   <div className="flex items-baseline justify-between gap-4">
@@ -32,12 +33,17 @@ export default function Team({ lang }: { lang: Lang }) {
                   {portrait || bio ? (
                     <div className="mt-2 flow-root sm:flex sm:items-start sm:gap-5">
                       {portrait ? (
-                        <Image
-                          src={portrait}
-                          alt={name}
-                          sizes="7rem"
-                          className="float-left mt-1.5 mr-4 mb-1 size-24 shrink-0 rounded-photo object-cover sm:mr-0 sm:mb-0 sm:size-28"
-                        />
+                        <figure className="float-left mt-1.5 mr-4 mb-1 w-24 shrink-0 sm:mr-0 sm:mb-0 sm:w-28">
+                          <Image
+                            src={portrait}
+                            alt={note ? "" : name}
+                            sizes="7rem"
+                            className="aspect-square w-full rounded-photo object-cover"
+                          />
+                          {note ? (
+                            <figcaption className="mt-1 text-sm text-ink-soft">{note}</figcaption>
+                          ) : null}
+                        </figure>
                       ) : null}
                       {bio ? <p className="max-w-[50ch] text-lg text-ink-soft">{bio}</p> : null}
                     </div>

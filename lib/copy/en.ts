@@ -152,8 +152,6 @@ export const en = {
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
     assistantRole: "Assistant teacher",
-    // Shown under a portrait that needs explaining.
-    portraitNotes: { Benson: "Benson as a kid" } as Partial<Record<string, string>>,
     bios: {
       Benson:
         "Teaches tennis, Chinese and math, and helps out in any class where students need extra support. Benson likes to keep lessons relaxed and fun, explaining hard ideas one step at a time so everyone can learn at their own pace. Most of all, he wants every kid to feel welcome, ask questions freely, and be proud of how far they've come.",

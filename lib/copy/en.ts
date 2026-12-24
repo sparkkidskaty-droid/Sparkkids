@@ -56,8 +56,8 @@ export const en = {
   },
   // The one place to edit when the next camp is announced.
   nextCamp: {
-    title: "The next camp is being planned now.",
-    body: "Join the list and we'll email you when the dates are set.",
+    title: "Winter camp is December 29 to 31, 9:00 AM to noon.",
+    body: "Join the list and we'll email you the price, place and registration form.",
     cta: "Join the list",
   },
   morning: {
@@ -143,7 +143,7 @@ export const en = {
         body: "Beginners play too. Every camper gets to compete and improve from wherever they start.",
       },
     ],
-    closing: "We've run two camps so far, and we're planning the next one.",
+    closing: "We've run two camps so far, and the next one is December 29 to 31.",
     closingCta: "See what a camp week looks like",
     photoAlt: "Coaches and campers gathered at the net at the start of a camp morning",
   },
@@ -174,7 +174,7 @@ export const en = {
   programs: {
     title: "A week of mornings: sports first, then class.",
     intro:
-      "Here's how our Summer 2026 camp worked. We'll post the next camp's details here once they're set, and some of this may change.",
+      "Here's how our Summer 2026 camp worked. Winter camp is shorter, and we'll post its price and place here once they're set.",
     factsTitle: "Summer 2026 camp",
     facts: [
       { label: "Dates", value: "June 29 to July 3, 2026 (finished)" },
@@ -287,7 +287,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "The next camp doesn't have dates yet. This puts your child on the list, and we'll email you when it does.",
+      "Winter camp is December 29 to 31, 9:00 AM to noon. This puts your child on the list, and we'll email you the price, place and registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -300,7 +300,7 @@ export const en = {
     submitMessage: "Send message",
     sending: "Sending…",
     successCampTitle: "You're on the list.",
-    successCampBody: "We'll email you when the next camp has dates.",
+    successCampBody: "We'll email you the price, place and registration form for winter camp.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",

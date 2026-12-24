@@ -15,12 +15,12 @@ export const zh: Copy = {
     team: {
       title: "团队 | Spark Kids",
       description:
-        "认识 Benson、William、Alex、Matthew 和 Daniel：五位联合创始人，负责 Spark Kids 营地的教练、授课和组织。",
+        "认识 Spark Kids 的联合创始人、美术老师和助教：营地的教练、授课和组织都由我们负责。",
     },
     programs: {
       title: "营地安排 | Spark Kids",
       description:
-        "Spark Kids 的一周怎么过：8 点到 9 点打网球和跑步，之后上三节课到中午。查看 2026 年夏季营的时间、费用和地点。",
+        "Spark Kids 在德州凯蒂举办上午营地：先运动，再上课。查看冬令营的日期、年龄、费用和上课地点，以及 2026 年夏季营的安排。",
     },
     gallery: {
       title: "照片 | Spark Kids",
@@ -56,7 +56,7 @@ export const zh: Copy = {
   },
   nextCamp: {
     title: "冬令营：12 月 29 日至 31 日，上午 8:00 至中午 12:00。",
-    body: "开始时间可能会调整。登记后，我们会把最终时间、费用、地点和报名表发到您的邮箱。",
+    body: "招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。开始时间可能会调整。登记后，我们会把最终时间和报名表发到您的邮箱。",
     cta: "登记",
   },
   morning: {
@@ -135,12 +135,12 @@ export const zh: Copy = {
       },
     ],
     closing: "我们已经办了两期营地，下一期是 12 月 29 日至 31 日。",
-    closingCta: "看看营地的一周怎么过",
+    closingCta: "看看营地怎么安排",
     photoAlt: "营地早晨开始时，教练和营员聚在球网旁",
   },
   team: {
-    title: "五位联合创始人，负责营地的每一天。",
-    intro: "运动由我们带，课由我们上，每个营地日都一起负责。",
+    title: "认识 Spark Kids 团队",
+    intro: "五位联合创始人创办了 Spark Kids。我们和美术老师、助教一起带运动、上课，负责营地的每一天。",
     role: "联合创始人",
     assistantRole: "助教",
     artRole: "美术老师",
@@ -165,9 +165,24 @@ export const zh: Copy = {
     photoAlt: "训练时，营员和教练分散在网球场上",
   },
   programs: {
-    title: "一周的上午：先运动，再上课。",
+    title: "营地的上午：先运动，再上课。",
     intro:
-      "以下是 2026 年夏季营的安排。冬令营时间较短：先打网球，再上孩子自选的一门课，最后是集体活动。费用和地点确定后会公布在这里。",
+      "冬令营时间是 12 月 29 日至 31 日，招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。开始时间可能会调整。以下先介绍冬令营，再介绍 2026 年夏季营的安排。",
+    winterTitle: "冬令营",
+    winterFacts: [
+      { label: "日期", value: "2026 年 12 月 29 日至 31 日，周二至周四" },
+      { label: "时间", value: "上午 8:00 至中午 12:00，开始时间可能会调整" },
+      { label: "年龄", value: "6 至 12 岁" },
+      { label: "费用", value: "三天共 65 美元，单日 30 美元" },
+      {
+        label: "上课地点",
+        value: "Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+      },
+      {
+        label: "安排",
+        value: "8:00 至 9:00：网球\n9:00 至 10:00：孩子自选的一门课\n10:00 至 12:00：集体活动",
+      },
+    ],
     factsTitle: "2026 年夏季营",
     facts: [
       { label: "日期", value: "2026 年 6 月 29 日至 7 月 3 日（已结束）" },
@@ -179,8 +194,8 @@ export const zh: Copy = {
         value: "26717 Westheimer Parkway, Suite 403, Katy, Texas 77494",
       },
     ],
-    dayTitle: "一个上午怎么安排",
-    classesTitle: "三门课",
+    dayTitle: "2026 年夏季营的一个上午",
+    classesTitle: "2026 年夏季营的课程",
     classes: [
       { title: "中国民间故事与传统文化", other: "Chinese folktales and traditions" },
       { title: "读书会", other: "Book club" },
@@ -192,7 +207,7 @@ export const zh: Copy = {
       { q: "孩子需要有基础吗？", a: "不需要。所有运动和课程都欢迎初学者。" },
       {
         q: "两项运动都能参加吗？",
-        a: "能。网球组和跑步组每天交换，每个营员两项都会练到。",
+        a: "2026 年夏季营可以：网球组和跑步组每天交换，每个营员两项都会练到。冬令营每天上午打网球。",
       },
       {
         q: "孩子怎么从球场去教室？",
@@ -273,7 +288,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，开始时间可能会调整。提交后孩子会进入名单，我们会把最终时间、费用、地点和报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 6 至 12 岁的孩子，开始时间可能会调整。三天共 65 美元，单日 30 美元，上课地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会把最终时间和报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -286,13 +301,14 @@ export const zh: Copy = {
     submitMessage: "发送留言",
     sending: "发送中…",
     successCampTitle: "已加入名单。",
-    successCampBody: "我们会把冬令营的最终时间、费用、地点和报名表发到您的邮箱。",
+    successCampBody:
+      "冬令营时间是 12 月 29 日至 31 日。三天共 65 美元，单日 30 美元，上课地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。开始时间可能会调整。我们会把最终时间和报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",
     errEmail: "请填写有效的邮箱地址。",
     errCamperName: "请填写孩子的姓名。",
-    errAge: "请填写 3 到 18 之间的年龄。",
+    errAge: "营地招收 6 至 12 岁的孩子，请填写这个范围内的年龄。",
     errMessage: "请简单写几句，方便我们了解如何帮助您。",
     errGeneric: "表单有内容需要修改，请检查后再试。",
     errServer: "发送失败。请过几分钟再试，或通过微信群联系我们。",

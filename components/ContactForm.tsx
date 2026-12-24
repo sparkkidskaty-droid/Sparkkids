@@ -12,7 +12,7 @@ import {
 } from "react";
 import { issueFormToken, submitContact, type ContactState } from "@/app/actions";
 import type { Copy, Lang } from "@/lib/i18n";
-import { isTopic, TOPICS, type Topic } from "@/lib/topics";
+import { CAMP_AGES, isTopic, TOPICS, type Topic } from "@/lib/topics";
 import { buttonPrimary } from "./ui";
 
 const inputClass =
@@ -123,8 +123,8 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
               name="camper_age"
               type="number"
               inputMode="numeric"
-              min={3}
-              max={18}
+              min={CAMP_AGES.min}
+              max={CAMP_AGES.max}
               required
             />
           </>

@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { copy, type Lang } from "@/lib/i18n";
-import { isTopic, type Topic } from "@/lib/topics";
+import { CAMP_AGES, isTopic, type Topic } from "@/lib/topics";
 
 // Spam protection, invisible to real parents:
 // - form_token: server-signed issue time; humans take >3s to fill the form, bots don't
@@ -81,7 +81,11 @@ function contactSchema(lang: Lang) {
     }),
     camp: z.object({
       camper_name: z.string().trim().min(1, t.errCamperName).max(100),
-      camper_age: z.coerce.number(t.errAge).int(t.errAge).min(3, t.errAge).max(18, t.errAge),
+      camper_age: z.coerce
+        .number(t.errAge)
+        .int(t.errAge)
+        .min(CAMP_AGES.min, t.errAge)
+        .max(CAMP_AGES.max, t.errAge),
       notes: z.string().trim().max(1000),
     }),
     message: z.object({

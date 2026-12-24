@@ -13,12 +13,12 @@ export const en = {
     team: {
       title: "Team | Spark Kids",
       description:
-        "Meet Benson, William, Alex, Matthew and Daniel, the five co-founders who coach, teach and run Spark Kids camps.",
+        "Meet the co-founders, art teachers and assistant teacher who coach, teach and run Spark Kids camps.",
     },
     programs: {
       title: "Programs | Spark Kids",
       description:
-        "What a Spark Kids camp week looks like: tennis and running from 8 to 9, then three classes until noon. See the schedule, cost and locations from Summer 2026.",
+        "Spark Kids camps in Katy, Texas are mornings of sports, then class. See the dates, ages, cost and class location for winter camp, and how Summer 2026 worked.",
     },
     gallery: {
       title: "Photos | Spark Kids",
@@ -57,7 +57,7 @@ export const en = {
   // The one place to edit when the next camp is announced.
   nextCamp: {
     title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
-    body: "The start time may change. Join the list and we'll email you the final time, price, place and registration form.",
+    body: "Ages 6 to 12. $65 for all three days or $30 for one, with classes at Enrichminds in Katy. The start time may change. Join the list and we'll email you the final time and registration form.",
     cta: "Join the list",
   },
   morning: {
@@ -144,12 +144,12 @@ export const en = {
       },
     ],
     closing: "We've run two camps so far, and the next one is December 29 to 31.",
-    closingCta: "See what a camp week looks like",
+    closingCta: "See how camp works",
     photoAlt: "Coaches and campers gathered at the net at the start of a camp morning",
   },
   team: {
-    title: "Five co-founders run every camp day.",
-    intro: "We coach the sports, teach the classes and run each day together.",
+    title: "Meet the Spark Kids team",
+    intro: "Five co-founders started Spark Kids. With our art teachers and assistant teacher, we coach the sports, teach the classes and run each camp day.",
     role: "Co-founder",
     assistantRole: "Assistant teacher",
     artRole: "Art teachers",
@@ -176,9 +176,25 @@ export const en = {
     photoAlt: "Campers and coaches spread across a tennis court during drills",
   },
   programs: {
-    title: "A week of mornings: sports first, then class.",
+    title: "Camp mornings: sports first, then class.",
     intro:
-      "Here's how our Summer 2026 camp worked. Winter camp is shorter: tennis, then a class your child picks, then a group activity. We'll post its price and place here once they're set.",
+      "Winter camp is December 29 to 31 for ages 6 to 12. It costs $65 for all three days or $30 for one, with classes at Enrichminds in Katy. The start time may change. Below are the details, then how our Summer 2026 camp worked.",
+    winterTitle: "Winter camp",
+    winterFacts: [
+      { label: "Dates", value: "December 29 to 31, 2026, Tuesday to Thursday" },
+      { label: "Time", value: "8:00 AM to noon. The start time may change." },
+      { label: "Ages", value: "6 to 12" },
+      { label: "Cost", value: "$65 for all three days, or $30 for one day" },
+      {
+        label: "Classes",
+        value: "Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+      },
+      {
+        label: "Plan",
+        value:
+          "8:00 to 9:00: tennis\n9:00 to 10:00: a class your child picks\n10:00 to noon: a group activity",
+      },
+    ],
     factsTitle: "Summer 2026 camp",
     facts: [
       { label: "Dates", value: "June 29 to July 3, 2026 (finished)" },
@@ -193,8 +209,8 @@ export const en = {
         value: "26717 Westheimer Parkway, Suite 403, Katy, Texas 77494",
       },
     ],
-    dayTitle: "How a morning runs",
-    classesTitle: "The three classes",
+    dayTitle: "How a Summer 2026 morning ran",
+    classesTitle: "The Summer 2026 classes",
     classes: [
       { title: "Chinese folktales and traditions", other: "中国民间故事与传统文化" },
       { title: "Book club", other: "读书会" },
@@ -209,7 +225,7 @@ export const en = {
       },
       {
         q: "Will they do both sports?",
-        a: "Yes. The tennis and running groups swap each day, so every camper gets time in both.",
+        a: "In Summer 2026 they did. The tennis and running groups swapped each day, so every camper got time in both. Winter camp has tennis each morning.",
       },
       {
         q: "How do campers get from the courts to class?",
@@ -291,7 +307,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 8:00 AM to noon. The start time may change. This puts your child on the list, and we'll email you the final time, price, place and registration form.",
+      "Winter camp is December 29 to 31, 8:00 AM to noon, for ages 6 to 12. The start time may change. It costs $65 for all three days or $30 for one, with classes at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the final time and registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -304,13 +320,14 @@ export const en = {
     submitMessage: "Send message",
     sending: "Sending…",
     successCampTitle: "You're on the list.",
-    successCampBody: "We'll email you the final time, price, place and registration form for winter camp.",
+    successCampBody:
+      "Winter camp is December 29 to 31: $65 for all three days or $30 for one, with classes at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. The start time may change. We'll email you the final time and registration form.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",
     errEmail: "Please enter a valid email address.",
     errCamperName: "Please enter your camper's name.",
-    errAge: "Please enter an age between 3 and 18.",
+    errAge: "Camp is for ages 6 to 12. Please enter an age in that range.",
     errMessage: "Please write a short message so we know how to help.",
     errGeneric: "Something in the form needs fixing. Please check it and try again.",
     errServer:

@@ -14,7 +14,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Common edits
 
-- **Announce the next camp:** `nextCamp` and `form.campNote` in `lib/copy/en.ts` and `lib/copy/zh.ts`.
+- **Announce the next camp:** `nextCamp`, `form.campNote` and the other texts listed in `CLAUDE.md`, in `lib/copy/en.ts` and `lib/copy/zh.ts`.
 - **Any other wording:** the same two files.
 - **Photos:** `assets/photos/` and `lib/photos.ts`. Remove location data first and check photo releases.
 

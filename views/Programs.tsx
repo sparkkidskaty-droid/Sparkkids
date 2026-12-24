@@ -15,20 +15,10 @@ export default function Programs({ lang }: { lang: Lang }) {
 
       <NextCamp lang={lang} />
 
-      <section className={`${PAGE} grid gap-x-14 gap-y-8 py-16 sm:py-20 lg:grid-cols-12`}>
-        <h2 className="text-section lg:col-span-4">{t.factsTitle}</h2>
-        <dl className="text-lg lg:col-span-8">
-          {t.facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="rise grid gap-x-6 border-b border-line last:border-b-0 py-4 sm:grid-cols-[8rem_1fr]"
-            >
-              <dt className="text-ink-soft">{fact.label}</dt>
-              <dd className="font-bold">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <div className={`${PAGE} space-y-14 py-16 sm:space-y-20 sm:py-20`}>
+        <Facts title={t.winterTitle} facts={t.winterFacts} />
+        <Facts title={t.factsTitle} facts={t.facts} />
+      </div>
 
       <section className={`${PANEL} overflow-x-clip bg-court py-16 text-white sm:py-20`}>
         <div className={PAGE}>
@@ -79,5 +69,24 @@ export default function Programs({ lang }: { lang: Lang }) {
         </div>
       </section>
     </Shell>
+  );
+}
+
+function Facts({ title, facts }: { title: string; facts: { label: string; value: string }[] }) {
+  return (
+    <section className="grid gap-x-14 gap-y-8 lg:grid-cols-12">
+      <h2 className="text-section lg:col-span-4">{title}</h2>
+      <dl className="text-lg lg:col-span-8">
+        {facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="rise grid gap-x-6 border-b border-line py-4 last:border-b-0 sm:grid-cols-[8rem_1fr]"
+          >
+            <dt className="text-ink-soft">{fact.label}</dt>
+            <dd className="font-bold whitespace-pre-line">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

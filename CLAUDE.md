@@ -25,7 +25,7 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 
 **Two languages, all static.** There is no root `app/layout.tsx`. `app/(en)`, `app/(zh)/zh` and `app/admin` each have their own root layout, so `<html lang>` is right without reading a cookie. Reading cookies or headers in a public page would make it render on every visit again. Route files are thin: they pass `lang` to a shared page in `views/`. A new page needs a view, a route file in each language, an entry in `PATHS` (`lib/i18n.ts`), and copy in both files.
 
-**Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`, `form.successCampBody`, `about.closing`, `programs.intro` and the camp email in `notify-signup` (redeploy it). `team.bios` holds the bios.
+**Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`, `form.successCampBody`, `about.closing`, `programs.intro`, `programs.winterFacts` and the camp email in `notify-signup` (redeploy it). `team.bios` holds the bios.
 
 **Contact form.** `components/ContactForm.tsx` → `submitContact` in `app/actions.ts` → Supabase REST insert into `camp_interest` → database webhook → `supabase/functions/notify-signup` (emails through Resend, optional Google Sheet). `lib/topics.ts` lists the topics, and `?topic=donate` preselects one. Only the `camp` topic asks for a camper. sparkkids.org cannot receive email, so replies go to `NOTIFY_EMAIL`. Adding a topic means changing `lib/topics.ts`, the check in the database, the copy, the admin table and the edge function.
 
@@ -55,7 +55,9 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 - Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
 - Five co-founders. Lincy and Lydia (art teachers, one shared entry) and Ryan (assistant teacher) are not co-founders.
 - Donations are arranged by message. There is no payment link yet.
-- Winter camp is December 29 to 31, 2026, 8:00 AM to noon, but the start may move to 9:00. Price, ages and place are not final, and the registration form is not published, so do not link to it.
+- Winter camp (confirmed): December 29 to 31, 2026, 8:00 AM to noon, start time may change. Ages 6 to 12. $65 for all three days or $30 for one. Classes at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. Plan: 8 to 9 tennis, 9 to 10 a class the child picks, 10 to 12 a group activity.
+- Not final for winter camp, so not on the site: the registration form link, tennis location, class names and daily activities.
+- The camp form takes ages 6 to 12 (`CAMP_AGES` in `lib/topics.ts`, `form.errAge`). The database allows 3 to 18.
 - Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
 
 ## Still open

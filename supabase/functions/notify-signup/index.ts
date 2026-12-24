@@ -36,7 +36,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
           html: `
         <p>${esc(r.parent_name)} 您好，</p>
         <p>我们已将 <strong>${esc(r.camper_name)}</strong>（${Number(r.camper_age)} 岁）加入 Spark Kids 营地名单。</p>
-        <p>冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，开始时间可能会调整。我们会把最终时间、费用、地点和报名表发到您的邮箱。如有问题，请直接回复此邮件。</p>
+        <p>冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 6 至 12 岁的孩子，开始时间可能会调整。三天共 65 美元，单日 30 美元。上课地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会把最终时间和报名表发到您的邮箱。如有问题，请直接回复此邮件。</p>
         <p>Spark Kids</p>
       `,
         }
@@ -55,7 +55,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
         html: `
       <p>Hi ${esc(r.parent_name)},</p>
       <p>We've added <strong>${esc(r.camper_name)}</strong> (age ${Number(r.camper_age)}) to the Spark Kids camp list.</p>
-      <p>Winter camp is December 29 to 31, 8:00 AM to noon. The start time may change. We'll email you the final time, price, place and registration form. Questions? Just reply to this email.</p>
+      <p>Winter camp is December 29 to 31, 8:00 AM to noon, for ages 6 to 12. The start time may change. It costs $65 for all three days or $30 for one day. Classes are at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the final time and registration form. Questions? Just reply to this email.</p>
       <p>Spark Kids</p>
     `,
       }

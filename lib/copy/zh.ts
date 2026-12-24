@@ -56,7 +56,7 @@ export const zh: Copy = {
   },
   nextCamp: {
     title: "冬令营：12 月 29 日至 31 日，上午 8:00 至中午 12:00。",
-    body: "登记后，我们会把费用、地点和报名表发到您的邮箱。",
+    body: "开始时间可能会调整。登记后，我们会把最终时间、费用、地点和报名表发到您的邮箱。",
     cta: "登记",
   },
   morning: {
@@ -273,7 +273,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00。提交后孩子会进入名单，我们会把费用、地点和报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，开始时间可能会调整。提交后孩子会进入名单，我们会把最终时间、费用、地点和报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -286,7 +286,7 @@ export const zh: Copy = {
     submitMessage: "发送留言",
     sending: "发送中…",
     successCampTitle: "已加入名单。",
-    successCampBody: "我们会把冬令营的费用、地点和报名表发到您的邮箱。",
+    successCampBody: "我们会把冬令营的最终时间、费用、地点和报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

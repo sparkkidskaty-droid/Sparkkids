@@ -1,53 +1,380 @@
 @import "tailwindcss";
 
+/* Chinese falls through to the reader's own system font: no extra download. */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-baloo), ui-rounded, sans-serif;
+  --font-sans:
+    var(--font-body), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-display:
+    var(--font-headline), "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
+    sans-serif;
 }
 
+/* Every color, size and corner the site uses. Add here, not in components.
+   Navy and orange come from the logo, blue and green from the camp courts. */
 @theme {
-  /* Spark Kids brand palette — navy + orange sampled from the real logo
-     (public/brand/spark_kids_horizontal.png), on warm cream. */
-  --color-cream: #fdf9f0;
-  --color-cream-dark: #f3ead4;
+  --color-*: initial;
+  --color-white: #ffffff;
   --color-ink: #14213d;
-  --color-ink-soft: #4c5875;
+  --color-ink-soft: #46536f;
+  --color-line: #d3dcea;
+  --color-wash: #eef3ea;
+  --color-green: #2b6446;
+  --color-court: #1f5c99;
+  --color-on-court: #edf5f3;
   --color-spark: #ff6b1a;
-  --color-spark-deep: #dd5410;
-  --color-court: #c7e02e;
-  --color-court-deep: #8fa813;
-  --color-sky: #2f9bb0;
+  --color-spark-bright: #ff8a47;
+  --color-link: #a83a00;
+  --color-ball: #d9ee3f;
+  --color-error: #b3202c;
 
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-fade-up: fade-up 0.7s ease-out both;
+  --radius-*: initial;
+  --radius-control: 14px;
+  --radius-photo: 22px;
+  --radius-panel: 32px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --text-hero: clamp(2.625rem, 8.1vw, 6.375rem);
+  --text-hero--line-height: 0.92;
+  --text-title: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --text-title--line-height: 0.95;
+  --text-section: clamp(2rem, 1.6rem + 1.6vw, 2.875rem);
+  --text-section--line-height: 1;
+  --text-lede: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lede--line-height: 1.55;
+
+  --container-page: 76rem;
 }
 
-@keyframes float {
+::selection {
+  background: var(--color-spark);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-spark);
+  outline-offset: 3px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    accent-color: var(--color-court);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  /* Page titles are set like the back of a jersey. */
+  h1 {
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
+/* Chinese headings need more line height and no negative tracking, and should
+   break at punctuation instead of inside a word. Outside the layers so it wins
+   over the text-* utilities. */
+:lang(zh) :is(h1, h2, h3) {
+  line-height: 1.2;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Home's animation. A big tennis ball flies in, bounces twice on the
+   white court line under the Home headline, then hops up and shrinks into the
+   headline's full stop. Each wrapper moves one thing (across, height, squash,
+   spin) on the same clock, so the bounces stay in step with .court-shake. */
+.ball-stop {
+  position: relative;
+  display: inline-block;
+  width: 0.3em;
+  color: transparent;
+  /* From the full stop down to the court line. */
+  --line: calc(0.17em + 1.75rem + 4px);
+  --travel: -70vw;
+}
+
+:lang(zh) .ball-stop {
+  --travel: -62vw;
+}
+
+@media (width >= 40rem) {
+  .ball-stop {
+    --line: calc(0.17em + 2.25rem + 4px);
+  }
+}
+
+@media (width >= 64rem) {
+  .ball-stop {
+    --travel: max(-85vw, -80rem);
+  }
+
+  :lang(zh) .ball-stop {
+    --travel: max(-70vw, -56rem);
+  }
+}
+
+.ball-stop span {
+  display: block;
+  height: 100%;
+}
+
+.ball-stop .ball-x {
+  position: absolute;
+  left: 0.03em;
+  bottom: 0.17em;
+  width: 0.27em;
+  height: 0.27em;
+}
+
+.ball-y,
+.ball-squash {
+  transform-origin: bottom;
+}
+
+.ball-stop svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-x {
+    animation: ball-x 4.2s 0.4s linear backwards;
+  }
+
+  .ball-y {
+    animation: ball-y 4.2s 0.4s linear backwards;
+  }
+
+  .ball-squash {
+    animation: ball-squash 4.2s 0.4s linear backwards;
+  }
+
+  .ball-stop svg {
+    animation: ball-spin 4.2s 0.4s linear backwards;
+  }
+
+  .court-shake {
+    animation: court-shake 4.2s 0.4s linear backwards;
+  }
+}
+
+@keyframes ball-x {
+  from {
+    transform: translateX(var(--travel));
+  }
+  88%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ball-y {
+  0% {
+    transform: translateY(-4.5em) scale(3);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  26% {
+    transform: translateY(var(--line)) scale(3);
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  45% {
+    transform: translateY(-1.05em) scale(3);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  64% {
+    transform: translateY(var(--line)) scale(3);
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  78% {
+    transform: translateY(-0.95em) scale(1.8);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  88% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  94% {
+    transform: translateY(-0.2em);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+}
+
+@keyframes ball-squash {
   0%,
-  100% {
-    transform: translate(0, 0) rotate(var(--shape-r, 0deg)) scale(1);
+  24.5%,
+  29%,
+  62.5%,
+  67%,
+  87%,
+  90% {
+    transform: none;
   }
-  50% {
-    transform: translate(12px, -16px) rotate(var(--shape-r, 0deg)) scale(1.05);
+  26%,
+  64% {
+    transform: scale(1.13, 0.86);
+  }
+  88% {
+    transform: scale(1.12, 0.86);
   }
 }
 
-@keyframes fade-up {
+@keyframes ball-spin {
+  from {
+    transform: rotate(-900deg);
+  }
+  94%,
+  to {
+    transform: none;
+  }
+}
+
+/* The court gives a little each time the ball hits it. */
+@keyframes court-shake {
+  0%,
+  25.5%,
+  33%,
+  63.5%,
+  71% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  27%,
+  65% {
+    transform: translateY(9px);
+  }
+  30%,
+  68% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Inner pages: a big ball drops in beside the title, bounces lower each time
+   and settles on the bottom edge. Heights are in ball sizes, so phones get a
+   smaller bounce. */
+.ball-drop span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ball-drop {
+    animation: drop-x 2.8s 0.25s cubic-bezier(0.2, 0.5, 0.4, 1) backwards;
+  }
+
+  .ball-drop span {
+    animation: drop-y 2.8s 0.25s linear backwards;
+  }
+
+  .ball-drop svg {
+    animation: drop-spin 2.8s 0.25s cubic-bezier(0.2, 0.5, 0.4, 1) backwards;
+  }
+
+  .title-in > :not(.ball-drop) {
+    animation: rise 0.8s var(--ease-out) backwards;
+  }
+
+  .title-in > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+}
+
+@keyframes drop-x {
+  from {
+    transform: translateX(-320%);
+  }
+}
+
+@keyframes drop-spin {
+  from {
+    transform: rotate(-540deg);
+  }
+}
+
+@keyframes drop-y {
+  0% {
+    transform: translateY(-600%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  28% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  45% {
+    transform: translateY(-130%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  62% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  73% {
+    transform: translateY(-48%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+  84% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.55, 1);
+  }
+  92% {
+    transform: translateY(-14%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+  }
+}
+
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(1.75rem);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Scrolling eases photos and blocks up into place and pulls the net across.
+   Browsers without scroll timelines, and print, just show the finished page. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 15rem;
+    }
+
+    .net {
+      transform-origin: left;
+      animation: net-across var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 45%;
+    }
+  }
 }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+@keyframes net-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The tennis net: white tape along the top, mesh below. */
+.net {
+  border-radius: 6px;
+  border-top: 7px solid #ffffff;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1.5px, transparent 1.5px 11px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.55) 0 1.5px, transparent 1.5px 11px),
+    var(--color-ink);
+}
+
+/* The menu button swaps its icon when the mobile menu is open. */
+summary::-webkit-details-marker {
+  display: none;
 }

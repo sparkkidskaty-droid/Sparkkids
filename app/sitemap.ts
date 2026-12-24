@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const BASE = "https://www.sparkkids.org";
+import { href, PATHS, SITE_URL, type PageKey } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/team", "/programs", "/gallery", "/get-involved", "/contact"];
-  return routes.map((route) => ({
-    url: `${BASE}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.8,
-  }));
+  return (Object.keys(PATHS) as PageKey[]).flatMap((page) => {
+    const en = new URL(href("en", page), SITE_URL).toString();
+    const zh = new URL(href("zh", page), SITE_URL).toString();
+    const alternates = { languages: { en, "zh-Hans": zh } };
+    return [
+      { url: en, alternates },
+      { url: zh, alternates },
+    ];
+  });
 }

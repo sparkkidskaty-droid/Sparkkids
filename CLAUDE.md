@@ -1,1 +1,65 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 @AGENTS.md
+
+Spark Kids (sparkkids.org) is the English and Chinese site of a Katy, Texas nonprofit that runs low-cost sports and learning camps. Next.js App Router, Tailwind 4, Supabase, hosted on Vercel.
+
+This repo is public. Keep names, contacts and photo-release answers of families out of it.
+
+## Commands
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npx tsc --noEmit
+```
+
+There is no test suite. Check changes in a browser at phone (390px) and desktop widths, in both languages.
+
+`npx -y impeccable@4.13.20 detect http://localhost:3000/` flags AI-looking design. Point it at a running page; on source files it finds very little.
+
+## Architecture
+
+**Two languages, all static.** There is no root `app/layout.tsx`. `app/(en)`, `app/(zh)/zh` and `app/admin` each have their own root layout, so `<html lang>` is right without reading a cookie. Reading cookies or headers in a public page would make it render on every visit again. Route files are thin: they pass `lang` to a shared page in `views/`. A new page needs a view, a route file in each language, an entry in `PATHS` (`lib/i18n.ts`), and copy in both files.
+
+**Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`. `team.bios` holds the bios.
+
+**Contact form.** `components/ContactForm.tsx` → `submitContact` in `app/actions.ts` → Supabase REST insert into `camp_interest` → database webhook → `supabase/functions/notify-signup` (emails through Resend, optional Google Sheet). `lib/topics.ts` lists the topics, and `?topic=donate` preselects one. Only the `camp` topic asks for a camper. sparkkids.org cannot receive email, so replies go to `NOTIFY_EMAIL`. Adding a topic means changing `lib/topics.ts`, the check in the database, the copy, the admin table and the edge function.
+
+**Admin.** `/admin` is protected by `ADMIN_PASSWORD` and refuses everyone when that is unset. It reads rows with the service role key.
+
+**Migrations and the edge function are not deployed by Vercel.** Run and deploy them in Supabase by hand. Migrations 0001 to 0003 and the current `notify-signup` were live as of 2026-12-22. The project is on the free plan, which pauses after about a week without use; while paused, every form submission fails. If the form breaks, check that first.
+
+## Design
+
+- Goal: does not look AI-made. No card grids, pills, small labels above headings, gradients or filler text. Photos of real camps lead.
+- It must also not look like NextVox, the owner's other site. An earlier version was rejected for that. Do not bring back: hand-drawn underline, four-point star, text-left/photo-right hero, filled and outline button pair, pale blue sections, navy footer with a tagline, scrolling strip.
+- The idea is a real tennis court: green surround (header, page titles, footer), blue court, thick white painted lines, uppercase jersey page titles, camp-shirt orange for buttons.
+- Signature piece: the camp morning drawn as a court with a net (`CampMorning`).
+- Soft, not boxy (owner's request): sections are rounded panels (`PANEL`) with a gap around them, photos and buttons are rounded, and there are no heavy rules. Only the h1 is uppercase.
+- Motion on every page, slow and noticeable, always the same tennis ball. Home: a big ball bounces off the court line and becomes the headline's full stop. Other pages: a big ball drops in beside the title (`PageHeading`). `.rise` eases blocks up on scroll and the net stretches across. CSS only, transform and opacity only, off under reduced motion. The owner disliked many small ball animations.
+- Colors, type sizes and corners are only the tokens in `app/globals.css`; Tailwind's default colors and radii are switched off.
+- Text on orange is navy. White on orange fails contrast.
+- Chinese headings only break at punctuation. Put a `\u200b` in the copy where another break is wanted.
+
+## Photos
+
+Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt text in both languages. Before adding one: remove its metadata (phone photos carry GPS), resize to 1920px or less, and check that every child shown has a photo release. Not all families gave one. Co-founder portraits go in `portraits` (square, head and shoulders) and show beside the bio.
+
+## Facts and decisions
+
+- Say "a registered nonprofit organization". 501(c)(3) status is not confirmed, so do not claim it or say gifts are tax-deductible.
+- Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
+- Five co-founders. Ryan is an assistant teacher, not a co-founder.
+- Donations are arranged by message. There is no payment link yet.
+- Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
+
+## Still open
+
+- Stop Supabase from pausing: a paid plan or a small daily check.
+- Details for the next camp, a recent portrait of Benson, a team photo.
+- Old photos with GPS data remain in git history from before the redesign.
+- WeChat group QR codes can expire: replace `assets/wechat-qr.png` when that happens.

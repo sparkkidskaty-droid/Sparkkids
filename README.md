@@ -1,6 +1,7 @@
 # Spark Kids
 
-Website for Spark Kids — a nonprofit running low-cost tennis and running camps.
+The website for Spark Kids, a nonprofit running low-cost sports and learning
+camps in Katy, Texas. English is at `/`, Chinese at `/zh`.
 
 ## Getting started
 
@@ -11,26 +12,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Supabase setup (for the camp interest form)
+## Common edits
 
-The signup form on `/contact` writes to a `camp_interest` table via a Supabase
-server action. To wire it up:
+- **Announce the next camp:** `nextCamp` and `form.campNote` in `lib/copy/en.ts` and `lib/copy/zh.ts`.
+- **Any other wording:** the same two files.
+- **Photos:** `assets/photos/` and `lib/photos.ts`. Remove location data first and check photo releases.
+
+## Supabase setup (contact form and admin)
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Run the SQL in `supabase/migrations/0001_init.sql` against it (SQL Editor,
-   or the Supabase CLI).
-3. Copy `.env.local.example` to `.env.local` and fill in your project's URL
-   and anon key (Project Settings → API).
+2. Run the files in `supabase/migrations/` in order (SQL Editor or CLI).
+3. Copy `.env.local.example` to `.env.local` and fill it in (Project Settings → API).
+   `ADMIN_PASSWORD` is the password for `/admin`; pick your own.
+4. For email alerts, see `supabase/functions/notify-signup/README.md`.
 
-Until those env vars are set, form submissions will fail with an error —
-everything else on the site works without Supabase.
-
-## Still needs real content
-
-- Photos on `/gallery` (from the first two camps).
-- A real donation link (PayPal/Venmo/giving platform) on `/get-involved`.
-
-Branding (logo, favicon, WeChat QR) is pulled from `~/Downloads/spark kids/`
-into `public/brand/`. Program dates, hours, fee, and class list on
-`/programs` come from `spark_kids_flier_bilingual.pdf` in that same folder —
-update both the flier and this site if the Summer 2026 details change.
+Without these the form shows an error and `/admin` stays locked. The rest of
+the site works.

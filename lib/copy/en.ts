@@ -174,7 +174,7 @@ export const en = {
   programs: {
     title: "A week of mornings: sports first, then class.",
     intro:
-      "Here's how our Summer 2026 camp worked. Winter camp is shorter, and we'll post its price and place here once they're set.",
+      "Here's how our Summer 2026 camp worked. Winter camp is shorter: tennis, then a class your child picks, then a group activity. We'll post its price and place here once they're set.",
     factsTitle: "Summer 2026 camp",
     facts: [
       { label: "Dates", value: "June 29 to July 3, 2026 (finished)" },

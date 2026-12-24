@@ -55,8 +55,8 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 - Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
 - Five co-founders. Lincy and Lydia (art teachers, one shared entry) and Ryan (assistant teacher) are not co-founders.
 - Donations are arranged by message. There is no payment link yet.
-- Winter camp (confirmed): December 29 to 31, 2026, 9:00 AM to noon. Ages 8 to 12. $60 for all three days or $20 for one. Tennis and 9:00 drop-off at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494 (say "We'll email you if this changes"; do not say the courts are booked). Classes and noon pickup at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. Plan: 9:00 to 9:45 tennis, 10:00 to 10:45 a class the child picks, 10:45 to noon a group activity.
-- Not final for winter camp, so not on the site: the registration form link, class names, daily activities and how kids get from tennis to class.
+- Winter camp (confirmed): December 29 to 31, 2026, 9:00 AM to noon. Ages 8 to 12. $60 for all three days or $20 for one. Tennis and 9:00 drop-off at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494 (say "We'll email you if this changes"; do not say the courts are booked). Classes and noon pickup at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. Plan: 9:00 to 10:00 tennis, 10:15 to 11:00 a class the child picks, 11:00 to noon a group activity. The classes are Chinese, math, science and art; the site doesn't list them.
+- Not final for winter camp, so not on the site: the registration form link, daily activities and how kids get from tennis to class.
 - The camp form takes ages 8 to 12 (`CAMP_AGES` in `lib/topics.ts`, `form.errAge`). The database allows 3 to 18.
 - Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
 

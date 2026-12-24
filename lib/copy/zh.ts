@@ -186,7 +186,7 @@ export const zh: Copy = {
       { label: "接孩子", value: "中午 12:00，Enrichminds" },
       {
         label: "安排",
-        value: "9:00 至 9:45：网球\n10:00 至 10:45：孩子自选的一门课\n10:45 至 12:00：集体活动",
+        value: "9:00 至 10:00：网球（Beckendorff）\n10:15 至 11:00：孩子自选的一门课（Enrichminds）\n11:00 至 12:00：集体活动（Enrichminds）",
       },
     ],
     factsTitle: "2026 年夏季营",
@@ -294,7 +294,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:00 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会把报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会把报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -308,7 +308,7 @@ export const zh: Copy = {
     sending: "发送中…",
     successCampTitle: "已加入名单。",
     successCampBody:
-      "冬令营时间是 12 月 29 日至 31 日。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:00 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会把报名表发到您的邮箱。",
+      "冬令营时间是 12 月 29 日至 31 日。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会把报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

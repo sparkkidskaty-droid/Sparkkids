@@ -55,8 +55,8 @@ export const zh: Copy = {
     legal: "Spark Kids，一家注册非营利组织。",
   },
   nextCamp: {
-    title: "下一期营地正在筹备中。",
-    body: "登记后，日期一确定我们就会发邮件通知您。",
+    title: "冬令营：12 月 29 日至 31 日，上午 8:00 至中午 12:00。",
+    body: "登记后，我们会把费用、地点和报名表发到您的邮箱。",
     cta: "登记",
   },
   morning: {
@@ -134,7 +134,7 @@ export const zh: Copy = {
         body: "初学者也能参加比赛。无论起点如何，每个营员都有机会竞争和进步。",
       },
     ],
-    closing: "我们已经办了两期营地，正在筹备下一期。",
+    closing: "我们已经办了两期营地，下一期是 12 月 29 日至 31 日。",
     closingCta: "看看营地的一周怎么过",
     photoAlt: "营地早晨开始时，教练和营员聚在球网旁",
   },
@@ -167,7 +167,7 @@ export const zh: Copy = {
   programs: {
     title: "一周的上午：先运动，再上课。",
     intro:
-      "以下是 2026 年夏季营的安排。下一期的细节确定后会公布在这里，部分内容可能会有变化。",
+      "以下是 2026 年夏季营的安排。冬令营时间较短：先打网球，再上孩子自选的一门课，最后是集体活动。费用和地点确定后会公布在这里。",
     factsTitle: "2026 年夏季营",
     facts: [
       { label: "日期", value: "2026 年 6 月 29 日至 7 月 3 日（已结束）" },
@@ -273,7 +273,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "下一期营地日期还没确定。提交后孩子会进入名单，日期一确定我们就发邮件通知您。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00。提交后孩子会进入名单，我们会把费用、地点和报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -286,7 +286,7 @@ export const zh: Copy = {
     submitMessage: "发送留言",
     sending: "发送中…",
     successCampTitle: "已加入名单。",
-    successCampBody: "下一期营地日期确定后，我们会发邮件通知您。",
+    successCampBody: "我们会把冬令营的费用、地点和报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

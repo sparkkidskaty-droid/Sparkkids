@@ -17,6 +17,7 @@ import teamAlex from "@/assets/photos/team-alex.jpg";
 import teamBenson from "@/assets/photos/team-benson.jpg";
 import teamMatthew from "@/assets/photos/team-matthew.jpg";
 import teamRyan from "@/assets/photos/team-ryan.jpg";
+import teamWilliam from "@/assets/photos/team-william.jpg";
 
 // Strip location data before adding a photo (see CLAUDE.md, "Photos").
 export const photos = {
@@ -42,4 +43,5 @@ export const portraits: Partial<Record<string, StaticImageData>> = {
   Benson: teamBenson,
   Matthew: teamMatthew,
   Ryan: teamRyan,
+  William: teamWilliam,
 };

@@ -56,7 +56,7 @@ export const en = {
   },
   // The one place to edit when the next camp is announced.
   nextCamp: {
-    title: "Winter camp is December 29 to 31, 9:00 AM to noon.",
+    title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
     body: "Join the list and we'll email you the price, place and registration form.",
     cta: "Join the list",
   },
@@ -287,7 +287,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 9:00 AM to noon. This puts your child on the list, and we'll email you the price, place and registration form.",
+      "Winter camp is December 29 to 31, 8:00 AM to noon. This puts your child on the list, and we'll email you the price, place and registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",

@@ -1,8 +1,6 @@
-// Kept in step with the check constraint in supabase/migrations/0003.
-export const TOPICS = ["camp", "donate", "sponsor", "volunteer", "question"] as const;
-
-/** Ages the camp sign-up takes. `form.errAge` in lib/copy says the same. */
-export const CAMP_AGES = { min: 8, max: 12 };
+// What the contact form can be about. The database also allows "camp", for
+// sign-ups made on this site before they moved to the Google form.
+export const TOPICS = ["question", "donate", "sponsor", "volunteer"] as const;
 
 export type Topic = (typeof TOPICS)[number];
 

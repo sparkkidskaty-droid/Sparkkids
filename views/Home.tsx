@@ -3,6 +3,7 @@ import Link from "next/link";
 import CampMorning from "@/components/CampMorning";
 import NextCamp from "@/components/NextCamp";
 import Shell from "@/components/Shell";
+import SignupLink from "@/components/SignupLink";
 import { Ball, buttonPrimary, PAGE, PANEL, textLink } from "@/components/ui";
 import { copy, href, type Lang } from "@/lib/i18n";
 import { photos } from "@/lib/photos";
@@ -47,9 +48,9 @@ export default function Home({ lang }: { lang: Lang }) {
             <div className="grid items-center gap-x-12 gap-y-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_auto]">
               <p className="max-w-[60ch] text-lede">{t.intro}</p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Link href={href(lang, "contact")} className={buttonPrimary}>
+                <SignupLink lang={lang} className={buttonPrimary}>
                   {t.signup}
-                </Link>
+                </SignupLink>
                 <Link href={href(lang, "getInvolved")} className={lightLink}>
                   {t.support}
                 </Link>

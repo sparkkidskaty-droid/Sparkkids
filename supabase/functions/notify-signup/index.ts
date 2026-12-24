@@ -20,6 +20,10 @@ const sheetUrl = (Deno.env.get("SHEET_WEBHOOK_URL") ?? "").trim();
 // Verified domain: sparkkids.org. Parent confirmations deliver to any address.
 const FROM = "Spark Kids <signups@sparkkids.org>";
 
+// Same link as lib/signup.ts.
+const SIGNUP_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf0KXfOhXVJSoXGkVRCKtYIvPYUoigJJEb0CTLXrQ4wylQshQ/viewform";
+
 const esc = (s: unknown) =>
   String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -37,7 +41,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
         <p>${esc(r.parent_name)} 您好，</p>
         <p>我们已将 <strong>${esc(r.camper_name)}</strong>（${Number(r.camper_age)} 岁）加入 Spark Kids 营地名单。</p>
         <p>冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。</p>
-        <p>每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会把报名表发到您的邮箱。如有问题，请直接回复此邮件。</p>
+        <p>每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。请填写<a href="${SIGNUP_URL}">报名表</a>完成报名。如有问题，请直接回复此邮件。</p>
         <p>Spark Kids</p>
       `,
         }
@@ -57,7 +61,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
       <p>Hi ${esc(r.parent_name)},</p>
       <p>We've added <strong>${esc(r.camper_name)}</strong> (age ${Number(r.camper_age)}) to the Spark Kids camp list.</p>
       <p>Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one day.</p>
-      <p>Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the registration form. Questions? Just reply to this email.</p>
+      <p>Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. To sign up, please fill out our <a href="${SIGNUP_URL}">registration form</a>. Questions? Just reply to this email.</p>
       <p>Spark Kids</p>
     `,
       }

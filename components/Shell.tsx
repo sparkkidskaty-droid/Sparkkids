@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/logo-white.png";
 import { copy, href, type Lang, type PageKey } from "@/lib/i18n";
+import SignupLink from "./SignupLink";
 import { PAGE } from "./ui";
 
 const NAV = ["programs", "about", "team", "gallery", "getInvolved", "contact"] as const;
@@ -63,12 +64,12 @@ export default function Shell({
 
           <div className="ml-auto flex items-center gap-2 sm:gap-4">
             {languageLink}
-            <Link
-              href={href(lang, "contact")}
+            <SignupLink
+              lang={lang}
               className="hidden min-h-11 items-center rounded-control bg-spark px-5 font-display text-xl font-extrabold text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-spark-bright active:scale-[0.97] min-[400px]:inline-flex"
             >
               {t.nav.signup}
-            </Link>
+            </SignupLink>
 
             <details className="group lg:hidden">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control px-2 font-bold text-white">

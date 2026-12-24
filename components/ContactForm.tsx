@@ -12,7 +12,7 @@ import {
 } from "react";
 import { issueFormToken, submitContact, type ContactState } from "@/app/actions";
 import type { Copy, Lang } from "@/lib/i18n";
-import { CAMP_AGES, isTopic, TOPICS, type Topic } from "@/lib/topics";
+import { isTopic, TOPICS, type Topic } from "@/lib/topics";
 import { buttonPrimary } from "./ui";
 
 const inputClass =
@@ -34,8 +34,7 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
   const [state, send, pending] = useActionState<ContactState, FormData>(submitContact, null);
   const [picked, setPicked] = useState<Topic | null>(null);
   const fromUrl = useTopicFromUrl();
-  const topic = picked ?? fromUrl ?? "camp";
-  const isCamp = topic === "camp";
+  const topic = picked ?? fromUrl ?? "question";
 
   // Server-signed issue time; bots that post instantly get bounced, humans never notice.
   const token = useRef("");
@@ -62,13 +61,10 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
   }
 
   if (state?.success) {
-    const camp = state.success === "camp";
     return (
       <div role="status" className="rounded-photo bg-wash p-6 sm:p-8">
-        <h2 className="text-section">{camp ? t.successCampTitle : t.successMessageTitle}</h2>
-        <p className="mt-2 text-lede text-ink-soft">
-          {camp ? t.successCampBody : t.successMessageBody}
-        </p>
+        <h2 className="text-section">{t.successMessageTitle}</h2>
+        <p className="mt-2 text-lede text-ink-soft">{t.successMessageBody}</p>
       </div>
     );
   }
@@ -103,8 +99,6 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
         </div>
       </fieldset>
 
-      {isCamp ? <p className="max-w-[60ch] text-lg text-ink-soft">{t.campNote}</p> : null}
-
       <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
         <Field label={t.yourName} name="parent_name" autoComplete="name" maxLength={100} required />
         <Field
@@ -115,20 +109,6 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
           maxLength={200}
           required
         />
-        {isCamp ? (
-          <>
-            <Field label={t.camperName} name="camper_name" maxLength={100} required />
-            <Field
-              label={t.camperAge}
-              name="camper_age"
-              type="number"
-              inputMode="numeric"
-              min={CAMP_AGES.min}
-              max={CAMP_AGES.max}
-              required
-            />
-          </>
-        ) : null}
         <Field
           label={t.phone}
           hint={t.optional}
@@ -140,13 +120,12 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
       </div>
 
       <label className="block text-lg font-bold">
-        {isCamp ? t.notes : t.message}
-        {isCamp ? <span className="font-normal text-ink-soft"> {t.optional}</span> : null}
+        {t.message}
         <textarea
           name="notes"
-          rows={isCamp ? 3 : 5}
+          rows={5}
           maxLength={1000}
-          required={!isCamp}
+          required
           className={`${inputClass} font-normal`}
         />
       </label>
@@ -162,7 +141,7 @@ export default function ContactForm({ lang, t }: { lang: Lang; t: Copy["form"] }
         disabled={pending}
         className={`${buttonPrimary} w-full disabled:opacity-60 sm:w-auto sm:min-w-64`}
       >
-        {pending ? t.sending : isCamp ? t.submitCamp : t.submitMessage}
+        {pending ? t.sending : t.submitMessage}
       </button>
     </form>
   );

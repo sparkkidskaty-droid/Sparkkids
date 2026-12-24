@@ -48,7 +48,7 @@ export default function Team({ lang }: { lang: Lang }) {
                             <Image
                               key={face.src}
                               src={face}
-                              alt={i === 0 ? name : ""}
+                              alt={name.split(" & ")[i]}
                               sizes="7rem"
                               className="size-24 rounded-photo object-cover sm:size-28"
                             />

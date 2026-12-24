@@ -14,10 +14,10 @@ import readingTable from "@/assets/photos/reading-table.jpg";
 import tableGroup from "@/assets/photos/table-group.jpg";
 import writingHelp from "@/assets/photos/writing-help.jpg";
 import teamAlex from "@/assets/photos/team-alex.jpg";
-import teamArt1 from "@/assets/photos/team-art-1.jpg";
-import teamArt2 from "@/assets/photos/team-art-2.jpg";
 import teamBenson from "@/assets/photos/team-benson.jpg";
 import teamDaniel from "@/assets/photos/team-daniel.jpg";
+import teamLincy from "@/assets/photos/team-lincy.jpg";
+import teamLydia from "@/assets/photos/team-lydia.jpg";
 import teamMatthew from "@/assets/photos/team-matthew.jpg";
 import teamRyan from "@/assets/photos/team-ryan.jpg";
 import teamWilliam from "@/assets/photos/team-william.jpg";
@@ -41,11 +41,12 @@ export const photos = {
 };
 
 // Team portraits, by name as shown on the page. Under 18s need a parent's OK.
+// A shared entry lists its photos in the same order as its names.
 export const portraits: Partial<Record<string, StaticImageData[]>> = {
   Alex: [teamAlex],
   Benson: [teamBenson],
   Daniel: [teamDaniel],
-  "Lincy & Lydia": [teamArt1, teamArt2],
+  "Lincy & Lydia": [teamLincy, teamLydia],
   Matthew: [teamMatthew],
   Ryan: [teamRyan],
   William: [teamWilliam],

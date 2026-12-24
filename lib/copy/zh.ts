@@ -179,8 +179,9 @@ export const zh: Copy = {
         value: "Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494\n如有变动，我们会发邮件通知您。",
       },
       {
-        label: "上课地点",
-        value: "Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+        label: "课程",
+        value:
+          "中文、数学、科学或美术，由孩子选一门。\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
       },
       { label: "送孩子", value: "上午 9:00，Beckendorff Junior High" },
       { label: "接孩子", value: "中午 12:00，Enrichminds" },

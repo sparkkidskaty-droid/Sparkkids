@@ -191,7 +191,8 @@ export const en = {
       },
       {
         label: "Classes",
-        value: "Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+        value:
+          "Chinese, math, science or art. Your child picks one.\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
       },
       {
         label: "Drop-off",

@@ -57,7 +57,7 @@ export const en = {
   // The one place to edit when the next camp is announced.
   nextCamp: {
     title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
-    body: "Join the list and we'll email you the price, place and registration form.",
+    body: "The start time may change. Join the list and we'll email you the final time, price, place and registration form.",
     cta: "Join the list",
   },
   morning: {
@@ -291,7 +291,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 8:00 AM to noon. This puts your child on the list, and we'll email you the price, place and registration form.",
+      "Winter camp is December 29 to 31, 8:00 AM to noon. The start time may change. This puts your child on the list, and we'll email you the final time, price, place and registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -304,7 +304,7 @@ export const en = {
     submitMessage: "Send message",
     sending: "Sending…",
     successCampTitle: "You're on the list.",
-    successCampBody: "We'll email you the price, place and registration form for winter camp.",
+    successCampBody: "We'll email you the final time, price, place and registration form for winter camp.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",

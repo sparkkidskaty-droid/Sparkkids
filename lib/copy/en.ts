@@ -201,7 +201,7 @@ export const en = {
       {
         label: "Plan",
         value:
-          "9:00 to 9:45: tennis\n10:00 to 10:45: a class your child picks\n10:45 to noon: a group activity",
+          "9:00 to 10:00: tennis at Beckendorff\n10:15 to 11:00: a class your child picks, at Enrichminds\n11:00 to noon: a group activity at Enrichminds",
       },
     ],
     factsTitle: "Summer 2026 camp",
@@ -316,7 +316,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:00 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the registration form.",
+      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -330,7 +330,7 @@ export const en = {
     sending: "Sending…",
     successCampTitle: "You're on the list.",
     successCampBody:
-      "Winter camp is December 29 to 31: $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:00 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the registration form.",
+      "Winter camp is December 29 to 31: $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the registration form.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",

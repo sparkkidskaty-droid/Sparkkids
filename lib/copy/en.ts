@@ -56,7 +56,7 @@ export const en = {
   },
   // The one place to edit when the next camp is announced.
   nextCamp: {
-    title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
+    title: "Winter camp is December 29 to 31, 9:00 AM to noon.",
     body: "Ages 8 to 12. $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Join the list and we'll email you the tennis location and registration form.",
     cta: "Join the list",
   },
@@ -178,11 +178,11 @@ export const en = {
   programs: {
     title: "Camp mornings: sports first, then class.",
     intro:
-      "Winter camp is December 29 to 31 for ages 8 to 12. It costs $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Below are the details, then how our Summer 2026 camp worked.",
+      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Below are the details, then how our Summer 2026 camp worked.",
     winterTitle: "Winter camp",
     winterFacts: [
       { label: "Dates", value: "December 29 to 31, 2026, Tuesday to Thursday" },
-      { label: "Time", value: "8:00 AM to noon" },
+      { label: "Time", value: "9:00 AM to noon" },
       { label: "Ages", value: "8 to 12" },
       { label: "Cost", value: "$65 for all three days, or $30 for one day" },
       {
@@ -196,7 +196,7 @@ export const en = {
       {
         label: "Plan",
         value:
-          "8:00 to 9:00: tennis\n9:15 to 10:00: a class your child picks\n10:00 to noon: a group activity",
+          "9:00 to 9:45: tennis\n10:00 to 10:45: a class your child picks\n10:45 to noon: a group activity",
       },
     ],
     factsTitle: "Summer 2026 camp",
@@ -311,7 +311,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 8:00 AM to noon, for ages 8 to 12. It costs $65 for all three days or $30 for one. Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes start at 9:15 at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the tennis location and registration form before camp.",
+      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $65 for all three days or $30 for one. Each morning starts with tennis at 9:00, at a location to be announced, not at Enrichminds. Classes start at 10:00 at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the tennis location and registration form before camp.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -325,7 +325,7 @@ export const en = {
     sending: "Sending…",
     successCampTitle: "You're on the list.",
     successCampBody:
-      "Winter camp is December 29 to 31: $65 for all three days or $30 for one. Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes start at 9:15 at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the tennis location and registration form before camp.",
+      "Winter camp is December 29 to 31: $65 for all three days or $30 for one. Each morning starts with tennis at 9:00, at a location to be announced, not at Enrichminds. Classes start at 10:00 at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the tennis location and registration form before camp.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",

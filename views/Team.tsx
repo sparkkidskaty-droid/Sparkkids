@@ -50,7 +50,7 @@ export default function Team({ lang }: { lang: Lang }) {
             src={photos.courtDrill}
             alt={t.photoAlt}
             sizes="(min-width: 1024px) 60rem, 100vw"
-            className="rise aspect-[4/3] rounded-photo object-cover lg:col-span-6 lg:aspect-auto lg:h-full"
+            className="rise aspect-[4/3] rounded-photo object-cover lg:sticky lg:top-24 lg:col-span-6 lg:self-start"
           />
         </div>
       </div>

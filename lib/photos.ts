@@ -15,6 +15,7 @@ import tableGroup from "@/assets/photos/table-group.jpg";
 import writingHelp from "@/assets/photos/writing-help.jpg";
 import teamAlex from "@/assets/photos/team-alex.jpg";
 import teamBenson from "@/assets/photos/team-benson.jpg";
+import teamDaniel from "@/assets/photos/team-daniel.jpg";
 import teamMatthew from "@/assets/photos/team-matthew.jpg";
 import teamRyan from "@/assets/photos/team-ryan.jpg";
 import teamWilliam from "@/assets/photos/team-william.jpg";
@@ -41,6 +42,7 @@ export const photos = {
 export const portraits: Partial<Record<string, StaticImageData>> = {
   Alex: teamAlex,
   Benson: teamBenson,
+  Daniel: teamDaniel,
   Matthew: teamMatthew,
   Ryan: teamRyan,
   William: teamWilliam,

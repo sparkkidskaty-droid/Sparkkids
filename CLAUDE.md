@@ -60,6 +60,6 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 ## Still open
 
 - Stop Supabase from pausing: a paid plan or a small daily check.
-- Details for the next camp, a portrait of Daniel, a recent one of Benson, a team photo.
+- Details for the next camp, a recent portrait of Benson, a team photo.
 - Old photos with GPS data remain in git history from before the redesign.
 - WeChat group QR codes can expire: replace `assets/wechat-qr.png` when that happens.

@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { copy, type Lang } from "@/lib/i18n";
-import { CAMP_AGES, isTopic, type Topic } from "@/lib/topics";
+import { isTopic, type Topic } from "@/lib/topics";
 
 // Spam protection, invisible to real parents:
 // - form_token: server-signed issue time; humans take >3s to fill the form, bots don't
@@ -73,25 +73,12 @@ async function clientIp(): Promise<string> {
 
 function contactSchema(lang: Lang) {
   const t = copy[lang].form;
-  return {
-    person: z.object({
-      parent_name: z.string().trim().min(1, t.errName).max(100),
-      parent_email: z.string().trim().email(t.errEmail).max(200),
-      parent_phone: z.string().trim().max(30),
-    }),
-    camp: z.object({
-      camper_name: z.string().trim().min(1, t.errCamperName).max(100),
-      camper_age: z.coerce
-        .number(t.errAge)
-        .int(t.errAge)
-        .min(CAMP_AGES.min, t.errAge)
-        .max(CAMP_AGES.max, t.errAge),
-      notes: z.string().trim().max(1000),
-    }),
-    message: z.object({
-      notes: z.string().trim().min(1, t.errMessage).max(1000),
-    }),
-  };
+  return z.object({
+    parent_name: z.string().trim().min(1, t.errName).max(100),
+    parent_email: z.string().trim().email(t.errEmail).max(200),
+    parent_phone: z.string().trim().max(30),
+    notes: z.string().trim().min(1, t.errMessage).max(1000),
+  });
 }
 
 export type ContactState = {
@@ -109,8 +96,13 @@ export async function submitContact(
     return typeof value === "string" ? value : "";
   };
   const lang: Lang = text("lang") === "zh" ? "zh" : "en";
-  const topic: Topic = isTopic(text("topic")) ? (text("topic") as Topic) : "camp";
+  const topic: Topic = isTopic(text("topic")) ? (text("topic") as Topic) : "question";
   const t = copy[lang].form;
+
+  // A page left open from before camp sign-up moved to the Google form.
+  if (text("topic") === "camp") {
+    return { error: t.errCampMoved };
+  }
 
   // 1. Honeypot: humans never see the field, so anything that fills it is a bot.
   //    Fake success so bots don't adapt; nothing is stored or emailed.
@@ -129,18 +121,15 @@ export async function submitContact(
   }
 
   // 3. Validate. Done before the hourly cap so typos don't use up a family's tries.
-  const fields = Object.fromEntries(
-    ["parent_name", "parent_email", "parent_phone", "camper_name", "camper_age", "notes"].map(
-      (name) => [name, text(name)]
+  const parsed = contactSchema(lang).safeParse(
+    Object.fromEntries(
+      ["parent_name", "parent_email", "parent_phone", "notes"].map((name) => [name, text(name)])
     )
   );
-  const schema = contactSchema(lang);
-  const person = schema.person.safeParse(fields);
-  const rest = (topic === "camp" ? schema.camp : schema.message).safeParse(fields);
-  if (!person.success || !rest.success) {
-    const issue = (person.error ?? rest.error)?.issues[0];
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
     // zod's own messages (e.g. for max length) are English and technical.
-    const known: string[] = [t.errName, t.errEmail, t.errCamperName, t.errAge, t.errMessage];
+    const known: string[] = [t.errName, t.errEmail, t.errMessage];
     return {
       error: issue && known.includes(issue.message) ? issue.message : t.errGeneric,
     };
@@ -152,14 +141,10 @@ export async function submitContact(
   }
 
   const row = {
-    ...person.data,
-    parent_phone: person.data.parent_phone || null,
-    ...rest.data,
-    notes: rest.data.notes || null,
+    ...parsed.data,
+    parent_phone: parsed.data.parent_phone || null,
     lang,
-    // Camp signups rely on the column default, so they work with or without
-    // migration 0003. Every other topic needs it.
-    ...(topic === "camp" ? {} : { topic }),
+    topic,
   };
 
   try {

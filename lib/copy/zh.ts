@@ -34,7 +34,7 @@ export const zh: Copy = {
     contact: {
       title: "联系与报名 | Spark Kids",
       description:
-        "为孩子登记下一期 Spark Kids 营地，咨询捐款或志愿服务，或向我们提问。",
+        "为孩子报名 Spark Kids 冬令营，咨询捐款或志愿服务，或向我们提问。",
     },
   },
   nav: {
@@ -48,6 +48,7 @@ export const zh: Copy = {
     getInvolved: "捐款",
     contact: "联系我们",
     signup: "报名",
+    newTab: "（在新标签页中打开）",
     switchLang: "English",
   },
   footer: {
@@ -56,8 +57,8 @@ export const zh: Copy = {
   },
   nextCamp: {
     title: "冬令营：12 月 29 日至 31 日，上午 9:00 至中午 12:00。",
-    body: "招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。在 Beckendorff Junior High 送孩子，在 Enrichminds 接孩子，两处都在凯蒂。登记后，我们会把报名表发到您的邮箱。",
-    cta: "登记",
+    body: "招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。在 Beckendorff Junior High 送孩子，在 Enrichminds 接孩子，两处都在凯蒂。",
+    cta: "报名",
   },
   morning: {
     sports: {
@@ -282,6 +283,11 @@ export const zh: Copy = {
   contact: {
     title: "报名，或者问我们问题",
     intro: "每一条留言我们都会看，并用邮件回复。",
+    campTitle: "报名冬令营",
+    campNote:
+      "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。请在报名表中选择参加的日期和课程。",
+    campCta: "打开报名表",
+    messageTitle: "给我们留言",
     wechatTitle: "更习惯用微信？",
     wechatBody: "扫码加入我们的微信群。",
     wechatAlt: "Spark Kids 微信群二维码",
@@ -289,33 +295,23 @@ export const zh: Copy = {
   form: {
     topicLabel: "您想咨询什么？",
     topics: {
-      camp: "为孩子报名",
       donate: "捐款",
       sponsor: "资助营员",
       volunteer: "志愿服务",
-      question: "其他",
+      question: "提问或其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会把报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
     optional: "（选填）",
-    camperName: "孩子的姓名",
-    camperAge: "孩子的年龄",
-    notes: "还有什么需要我们了解的？",
     message: "您的留言",
-    submitCamp: "加入营地名单",
     submitMessage: "发送留言",
     sending: "发送中…",
-    successCampTitle: "已加入名单。",
-    successCampBody:
-      "冬令营时间是 12 月 29 日至 31 日。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会把报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",
     errEmail: "请填写有效的邮箱地址。",
-    errCamperName: "请填写孩子的姓名。",
-    errAge: "营地招收 8 至 12 岁的孩子，请填写这个范围内的年龄。",
+    errCampMoved: "营地报名已改用 Google 表单。请刷新页面，再点页面上方的报名按钮。",
     errMessage: "请简单写几句，方便我们了解如何帮助您。",
     errGeneric: "表单有内容需要修改，请检查后再试。",
     errServer: "发送失败。请过几分钟再试，或通过微信群联系我们。",

@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { copy, href, type Lang } from "@/lib/i18n";
+import { copy, type Lang } from "@/lib/i18n";
+import SignupLink from "./SignupLink";
 import { PAGE, PANEL } from "./ui";
 
 /** One-line notice about the next camp. Its text is `nextCamp` in lib/copy. */
@@ -11,12 +11,12 @@ export default function NextCamp({ lang }: { lang: Lang }) {
         <p className="max-w-[70ch]">
           <strong>{t.title}</strong> {t.body}
         </p>
-        <Link
-          href={href(lang, "contact")}
+        <SignupLink
+          lang={lang}
           className="py-1 font-bold underline decoration-2 underline-offset-4 hover:decoration-4 sm:ml-auto"
         >
           {t.cta}
-        </Link>
+        </SignupLink>
       </div>
     </section>
   );

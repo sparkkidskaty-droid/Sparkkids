@@ -33,7 +33,7 @@ export const en = {
     contact: {
       title: "Contact and sign up | Spark Kids",
       description:
-        "Add your child to the list for the next Spark Kids camp, ask about donating or volunteering, or send us a question.",
+        "Sign your child up for Spark Kids winter camp, ask about donating or volunteering, or send us a question.",
     },
   },
   nav: {
@@ -47,6 +47,7 @@ export const en = {
     getInvolved: "Donate",
     contact: "Contact",
     signup: "Sign up",
+    newTab: "(opens in a new tab)",
     switchLang: "中文",
   },
   footer: {
@@ -57,8 +58,8 @@ export const en = {
   // The one place to edit when the next camp is announced.
   nextCamp: {
     title: "Winter camp is December 29 to 31, 9:00 AM to noon.",
-    body: "Ages 8 to 12. $60 for all three days or $20 for one. Drop-off is at Beckendorff Junior High and pickup is at Enrichminds, both in Katy. Join the list and we'll email you the registration form.",
-    cta: "Join the list",
+    body: "Ages 8 to 12. $60 for all three days or $20 for one. Drop-off is at Beckendorff Junior High and pickup is at Enrichminds, both in Katy.",
+    cta: "Sign up",
   },
   morning: {
     sports: {
@@ -303,6 +304,11 @@ export const en = {
   contact: {
     title: "Sign up or ask us something",
     intro: "We read every message and reply by email.",
+    campTitle: "Sign up for winter camp",
+    campNote:
+      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. You pick the days and the class on the form.",
+    campCta: "Open the sign-up form",
+    messageTitle: "Send us a message",
     wechatTitle: "Prefer WeChat?",
     wechatBody: "Scan the code to join our group.",
     wechatAlt: "QR code for the Spark Kids WeChat group",
@@ -310,34 +316,24 @@ export const en = {
   form: {
     topicLabel: "What's this about?",
     topics: {
-      camp: "Signing up a camper",
       donate: "Donating",
       sponsor: "Sponsoring a camper",
       volunteer: "Volunteering",
-      question: "Something else",
+      question: "A question or something else",
     },
-    campNote:
-      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
     optional: "(optional)",
-    camperName: "Camper's name",
-    camperAge: "Camper's age",
-    notes: "Anything else we should know?",
     message: "Your message",
-    submitCamp: "Join the camp list",
     submitMessage: "Send message",
     sending: "Sending…",
-    successCampTitle: "You're on the list.",
-    successCampBody:
-      "Winter camp is December 29 to 31: $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the registration form.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",
     errEmail: "Please enter a valid email address.",
-    errCamperName: "Please enter your camper's name.",
-    errAge: "Camp is for ages 8 to 12. Please enter an age in that range.",
+    errCampMoved:
+      "Camp sign-up has moved to our Google form. Refresh this page, then press the sign-up button at the top.",
     errMessage: "Please write a short message so we know how to help.",
     errGeneric: "Something in the form needs fixing. Please check it and try again.",
     errServer:

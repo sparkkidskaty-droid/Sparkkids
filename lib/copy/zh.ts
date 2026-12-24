@@ -56,7 +56,7 @@ export const zh: Copy = {
   },
   nextCamp: {
     title: "冬令营：12 月 29 日至 31 日，上午 8:00 至中午 12:00。",
-    body: "招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。开始时间可能会调整。登记后，我们会把最终时间和报名表发到您的邮箱。",
+    body: "招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。登记后，我们会把网球地点和报名表发到您的邮箱。",
     cta: "登记",
   },
   morning: {
@@ -167,13 +167,14 @@ export const zh: Copy = {
   programs: {
     title: "营地的上午：先运动，再上课。",
     intro:
-      "冬令营时间是 12 月 29 日至 31 日，招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。开始时间可能会调整。以下先介绍冬令营，再介绍 2026 年夏季营的安排。",
+      "冬令营时间是 12 月 29 日至 31 日，招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元，在凯蒂的 Enrichminds 上课。以下先介绍冬令营，再介绍 2026 年夏季营的安排。",
     winterTitle: "冬令营",
     winterFacts: [
       { label: "日期", value: "2026 年 12 月 29 日至 31 日，周二至周四" },
-      { label: "时间", value: "上午 8:00 至中午 12:00，开始时间可能会调整" },
+      { label: "时间", value: "上午 8:00 至中午 12:00" },
       { label: "年龄", value: "6 至 12 岁" },
       { label: "费用", value: "三天共 65 美元，单日 30 美元" },
+      { label: "网球地点", value: "待定，营地开始前会用邮件通知" },
       {
         label: "上课地点",
         value: "Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
@@ -288,7 +289,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 6 至 12 岁的孩子，开始时间可能会调整。三天共 65 美元，单日 30 美元，上课地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会把最终时间和报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 6 至 12 岁的孩子。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。之后上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会在营地开始前把网球地点和报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -302,7 +303,7 @@ export const zh: Copy = {
     sending: "发送中…",
     successCampTitle: "已加入名单。",
     successCampBody:
-      "冬令营时间是 12 月 29 日至 31 日。三天共 65 美元，单日 30 美元，上课地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。开始时间可能会调整。我们会把最终时间和报名表发到您的邮箱。",
+      "冬令营时间是 12 月 29 日至 31 日。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。之后上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会在营地开始前把网球地点和报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

@@ -153,6 +153,8 @@ export const en = {
     role: "Co-founder",
     assistantRole: "Assistant teacher",
     bios: {
+      Benson:
+        "Teaches tennis, Chinese and math, and helps out in any class where students need extra support. Benson likes to keep lessons relaxed and fun, explaining hard ideas one step at a time so everyone can learn at their own pace. Most of all, he wants every kid to feel welcome, ask questions freely, and be proud of how far they've come.",
       William:
         "Teaches Chinese and math, and also jumps in to help out with other classes whenever students need extra support. William's goal is to make learning feel approachable, engaging, and stress-free, breaking tough ideas down step by step so every student can build a strong foundation at their own pace. Above all, William wants every kid to feel supported, comfortable asking questions, and proud of their progress.",
       Alex:

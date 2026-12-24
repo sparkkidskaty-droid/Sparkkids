@@ -55,8 +55,8 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 - Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
 - Five co-founders. Lincy and Lydia (art teachers, one shared entry) and Ryan (assistant teacher) are not co-founders.
 - Donations are arranged by message. There is no payment link yet.
-- Winter camp (confirmed): December 29 to 31, 2026, 8:00 AM to noon. Ages 8 to 12. $65 for all three days or $30 for one. Classes at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. Plan: 8 to 9 tennis, 9 to 10 a class the child picks, 10 to 12 a group activity.
-- Not final for winter camp: the tennis location, which the site and email say is to be announced and not at Enrichminds, and the registration form link, class names and daily activities, which are not on the site.
+- Winter camp (confirmed): December 29 to 31, 2026, 8:00 AM to noon. Ages 8 to 12. $65 for all three days or $30 for one. Classes at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. Plan: 8:00 to 9:00 tennis, 9:15 to 10:00 a class the child picks, 10:00 to noon a group activity.
+- Not final for winter camp: the tennis location, which the site and email say is to be announced and not at Enrichminds, and the registration form link, class names, daily activities and how kids get from tennis to class, which are not on the site.
 - The camp form takes ages 8 to 12 (`CAMP_AGES` in `lib/topics.ts`, `form.errAge`). The database allows 3 to 18.
 - Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
 

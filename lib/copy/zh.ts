@@ -181,7 +181,7 @@ export const zh: Copy = {
       },
       {
         label: "安排",
-        value: "8:00 至 9:00：网球\n9:00 至 10:00：孩子自选的一门课\n10:00 至 12:00：集体活动",
+        value: "8:00 至 9:00：网球\n9:15 至 10:00：孩子自选的一门课\n10:00 至 12:00：集体活动",
       },
     ],
     factsTitle: "2026 年夏季营",
@@ -289,7 +289,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。之后上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会在营地开始前把网球地点和报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。9:15 开始上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。提交后孩子会进入名单，我们会在营地开始前把网球地点和报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -303,7 +303,7 @@ export const zh: Copy = {
     sending: "发送中…",
     successCampTitle: "已加入名单。",
     successCampBody:
-      "冬令营时间是 12 月 29 日至 31 日。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。之后上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会在营地开始前把网球地点和报名表发到您的邮箱。",
+      "冬令营时间是 12 月 29 日至 31 日。三天共 65 美元，单日 30 美元。每天 8:00 先打网球，地点待定，不在 Enrichminds。9:15 开始上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会在营地开始前把网球地点和报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

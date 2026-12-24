@@ -37,7 +37,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
         <p>${esc(r.parent_name)} 您好，</p>
         <p>我们已将 <strong>${esc(r.camper_name)}</strong>（${Number(r.camper_age)} 岁）加入 Spark Kids 营地名单。</p>
         <p>冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 65 美元，单日 30 美元。</p>
-        <p>每天 8:00 先打网球，地点待定，不在 Enrichminds。之后上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会在营地开始前把网球地点和报名表发到您的邮箱。如有问题，请直接回复此邮件。</p>
+        <p>每天 8:00 先打网球，地点待定，不在 Enrichminds。9:15 开始上课，地点是 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。我们会在营地开始前把网球地点和报名表发到您的邮箱。如有问题，请直接回复此邮件。</p>
         <p>Spark Kids</p>
       `,
         }
@@ -57,7 +57,7 @@ function parentEmail(r: Record<string, unknown>, lang: string) {
       <p>Hi ${esc(r.parent_name)},</p>
       <p>We've added <strong>${esc(r.camper_name)}</strong> (age ${Number(r.camper_age)}) to the Spark Kids camp list.</p>
       <p>Winter camp is December 29 to 31, 8:00 AM to noon, for ages 8 to 12. It costs $65 for all three days or $30 for one day.</p>
-      <p>Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes come after, at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the tennis location and registration form before camp. Questions? Just reply to this email.</p>
+      <p>Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes start at 9:15 at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. We'll email you the tennis location and registration form before camp. Questions? Just reply to this email.</p>
       <p>Spark Kids</p>
     `,
       }

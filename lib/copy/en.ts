@@ -57,7 +57,7 @@ export const en = {
   // The one place to edit when the next camp is announced.
   nextCamp: {
     title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
-    body: "Join the list and we'll email you the price, place and registration form.",
+    body: "$65 for all three mornings or $30 for one, ages 6 to 12, in Katy. Join the list and we'll email you the registration form.",
     cta: "Join the list",
   },
   morning: {
@@ -178,7 +178,7 @@ export const en = {
   programs: {
     title: "A week of mornings: sports first, then class.",
     intro:
-      "Here's how our Summer 2026 camp worked. Winter camp is shorter: tennis, then a class your child picks, then a group activity. We'll post its price and place here once they're set.",
+      "Here's how our Summer 2026 camp worked. Winter camp is shorter: tennis, then a class your child picks, then a group activity. It's for ages 6 to 12, with classes at 26717 Westheimer Parkway, Suite 403, and costs $65 for all three mornings or $30 for one.",
     factsTitle: "Summer 2026 camp",
     facts: [
       { label: "Dates", value: "June 29 to July 3, 2026 (finished)" },
@@ -291,7 +291,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 8:00 AM to noon. This puts your child on the list, and we'll email you the price, place and registration form.",
+      "Winter camp is December 29 to 31, 8:00 AM to noon. It costs $65 for all three mornings or $30 for one. This puts your child on the list, and we'll email you the registration form.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -304,7 +304,7 @@ export const en = {
     submitMessage: "Send message",
     sending: "Sending…",
     successCampTitle: "You're on the list.",
-    successCampBody: "We'll email you the price, place and registration form for winter camp.",
+    successCampBody: "We'll email you the registration form for winter camp.",
     successMessageTitle: "Thanks, we got your message.",
     successMessageBody: "We'll reply by email.",
     errName: "Please enter your name.",

@@ -56,7 +56,7 @@ export const zh: Copy = {
   },
   nextCamp: {
     title: "冬令营：12 月 29 日至 31 日，上午 8:00 至中午 12:00。",
-    body: "登记后，我们会把费用、地点和报名表发到您的邮箱。",
+    body: "三个上午共 65 美元，单日 30 美元，6 至 12 岁，地点在德州凯蒂。登记后，我们会把报名表发到您的邮箱。",
     cta: "登记",
   },
   morning: {
@@ -167,7 +167,7 @@ export const zh: Copy = {
   programs: {
     title: "一周的上午：先运动，再上课。",
     intro:
-      "以下是 2026 年夏季营的安排。冬令营时间较短：先打网球，再上孩子自选的一门课，最后是集体活动。费用和地点确定后会公布在这里。",
+      "以下是 2026 年夏季营的安排。冬令营时间较短：先打网球，再上孩子自选的一门课，最后是集体活动。招收 6 至 12 岁的孩子，上课地点是 26717 Westheimer Parkway, Suite 403，三个上午共 65 美元，单日 30 美元。",
     factsTitle: "2026 年夏季营",
     facts: [
       { label: "日期", value: "2026 年 6 月 29 日至 7 月 3 日（已结束）" },
@@ -273,7 +273,7 @@ export const zh: Copy = {
       volunteer: "志愿服务",
       question: "其他",
     },
-    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00。提交后孩子会进入名单，我们会把费用、地点和报名表发到您的邮箱。",
+    campNote: "冬令营时间是 12 月 29 日至 31 日，上午 8:00 至中午 12:00。三个上午共 65 美元，单日 30 美元。提交后孩子会进入名单，我们会把报名表发到您的邮箱。",
     yourName: "您的姓名",
     yourEmail: "您的邮箱",
     phone: "电话",
@@ -286,7 +286,7 @@ export const zh: Copy = {
     submitMessage: "发送留言",
     sending: "发送中…",
     successCampTitle: "已加入名单。",
-    successCampBody: "我们会把冬令营的费用、地点和报名表发到您的邮箱。",
+    successCampBody: "我们会把冬令营的报名表发到您的邮箱。",
     successMessageTitle: "谢谢，我们已收到您的留言。",
     successMessageBody: "我们会用邮件回复您。",
     errName: "请填写您的姓名。",

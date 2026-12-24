@@ -57,7 +57,7 @@ export const en = {
   // The one place to edit when the next camp is announced.
   nextCamp: {
     title: "Winter camp is December 29 to 31, 8:00 AM to noon.",
-    body: "Ages 6 to 12. $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Join the list and we'll email you the tennis location and registration form.",
+    body: "Ages 8 to 12. $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Join the list and we'll email you the tennis location and registration form.",
     cta: "Join the list",
   },
   morning: {
@@ -178,12 +178,12 @@ export const en = {
   programs: {
     title: "Camp mornings: sports first, then class.",
     intro:
-      "Winter camp is December 29 to 31 for ages 6 to 12. It costs $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Below are the details, then how our Summer 2026 camp worked.",
+      "Winter camp is December 29 to 31 for ages 8 to 12. It costs $65 for all three days or $30 for one, with classes at Enrichminds in Katy. Below are the details, then how our Summer 2026 camp worked.",
     winterTitle: "Winter camp",
     winterFacts: [
       { label: "Dates", value: "December 29 to 31, 2026, Tuesday to Thursday" },
       { label: "Time", value: "8:00 AM to noon" },
-      { label: "Ages", value: "6 to 12" },
+      { label: "Ages", value: "8 to 12" },
       { label: "Cost", value: "$65 for all three days, or $30 for one day" },
       {
         label: "Tennis",
@@ -311,7 +311,7 @@ export const en = {
       question: "Something else",
     },
     campNote:
-      "Winter camp is December 29 to 31, 8:00 AM to noon, for ages 6 to 12. It costs $65 for all three days or $30 for one. Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes come after, at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the tennis location and registration form before camp.",
+      "Winter camp is December 29 to 31, 8:00 AM to noon, for ages 8 to 12. It costs $65 for all three days or $30 for one. Each morning starts with tennis at 8:00, at a location to be announced, not at Enrichminds. Classes come after, at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. This puts your child on the list, and we'll email you the tennis location and registration form before camp.",
     yourName: "Your name",
     yourEmail: "Your email",
     phone: "Phone",
@@ -331,7 +331,7 @@ export const en = {
     errName: "Please enter your name.",
     errEmail: "Please enter a valid email address.",
     errCamperName: "Please enter your camper's name.",
-    errAge: "Camp is for ages 6 to 12. Please enter an age in that range.",
+    errAge: "Camp is for ages 8 to 12. Please enter an age in that range.",
     errMessage: "Please write a short message so we know how to help.",
     errGeneric: "Something in the form needs fixing. Please check it and try again.",
     errServer:

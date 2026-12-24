@@ -53,13 +53,13 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 
 - Say "a registered nonprofit organization". 501(c)(3) status is not confirmed, so do not claim it or say gifts are tax-deductible.
 - Coaches can be minors: first names only, no last name, grade, school or family ties. Ask for a parent's OK before adding a portrait.
-- Five co-founders. Ryan is an assistant teacher, not a co-founder.
+- Five co-founders. Lincy and Lydia (art teachers, one shared entry) and Ryan (assistant teacher) are not co-founders.
 - Donations are arranged by message. There is no payment link yet.
 - Two camps have run. Only publish camp dates, prices or places the owner has confirmed; planning documents are brainstorming.
 
 ## Still open
 
 - Stop Supabase from pausing: a paid plan or a small daily check.
-- Details for the next camp, a recent portrait of Benson, a team photo.
+- Details for the next camp, a team photo.
 - Old photos with GPS data remain in git history from before the redesign.
 - WeChat group QR codes can expire: replace `assets/wechat-qr.png` when that happens.

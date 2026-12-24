@@ -152,6 +152,7 @@ export const en = {
     intro: "We coach the sports, teach the classes and run each day together.",
     role: "Co-founder",
     assistantRole: "Assistant teacher",
+    artRole: "Art teachers",
     bios: {
       Benson:
         "Teaches tennis, Chinese and math, and helps out in any class where students need extra support. Benson likes to keep lessons relaxed and fun, explaining hard ideas one step at a time so everyone can learn at their own pace. Most of all, he wants every kid to feel welcome, ask questions freely, and be proud of how far they've come.",
@@ -163,7 +164,10 @@ export const en = {
         "Coaches tennis and teaches different subjects. Co-\u2060founded Spark Kids, a nonprofit organization dedicated to expanding access to affordable youth sports and educational opportunities through community programs, athletic activities, and academic enrichment.",
       Daniel:
         "Coaches on the court, teaches in the classroom, and built this website in English and Chinese. Daniel helped start Spark Kids because the price should never be what stops a kid from trying a sport or a subject. The goal is for beginners to feel as welcome as kids who already play, and for every camper to leave better than they came.",
-      Ryan: "Helps out in class and teaches a little Chinese. Likes tennis, art and soccer.",
+      "Lincy & Lydia":
+        "Teach art classes and help make sure everyone follows the rules. They love crafting, handmade art and origami. Their classes help kids develop hands-on skills, explore their imagination, and find joy in everyday life. They also hope to inspire others to embrace creativity and express themselves through art.",
+      Ryan:
+        "Helps the teachers in class and is building the skills and experience to teach more on his own. Ryan also teaches a little Chinese. Outside of class, he loves sports, especially tennis and soccer, and he enjoys art too.",
     } as Partial<Record<string, string>>,
     joinTitle: "Want to coach or teach with us?",
     joinBody:

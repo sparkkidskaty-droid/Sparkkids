@@ -25,7 +25,7 @@ There is no test suite. Check changes in a browser at phone (390px) and desktop 
 
 **Two languages, all static.** There is no root `app/layout.tsx`. `app/(en)`, `app/(zh)/zh` and `app/admin` each have their own root layout, so `<html lang>` is right without reading a cookie. Reading cookies or headers in a public page would make it render on every visit again. Route files are thin: they pass `lang` to a shared page in `views/`. A new page needs a view, a route file in each language, an entry in `PATHS` (`lib/i18n.ts`), and copy in both files.
 
-**Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`. `team.bios` holds the bios.
+**Words live in `lib/copy/`.** `en.ts` defines the `Copy` type and `zh.ts` must match it, so a missing translation fails the type check. `nextCamp` in each file is the orange strip on Home and Programs: edit it when a camp is announced, along with `form.campNote`, `form.successCampBody`, `about.closing`, `programs.intro` and the camp email in `notify-signup` (redeploy it). `team.bios` holds the bios.
 
 **Contact form.** `components/ContactForm.tsx` → `submitContact` in `app/actions.ts` → Supabase REST insert into `camp_interest` → database webhook → `supabase/functions/notify-signup` (emails through Resend, optional Google Sheet). `lib/topics.ts` lists the topics, and `?topic=donate` preselects one. Only the `camp` topic asks for a camper. sparkkids.org cannot receive email, so replies go to `NOTIFY_EMAIL`. Adding a topic means changing `lib/topics.ts`, the check in the database, the copy, the admin table and the edge function.
 
@@ -59,6 +59,7 @@ Photos sit in `assets/photos/`, are registered in `lib/photos.ts`, and need alt 
 
 ## Still open
 
+- After winter camp ends on 2026-12-31, change those texts back to "being planned".
 - Stop Supabase from pausing: a paid plan or a small daily check.
 - Details for the next camp, a team photo.
 - Old photos with GPS data remain in git history from before the redesign.

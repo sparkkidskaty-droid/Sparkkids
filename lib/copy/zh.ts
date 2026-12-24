@@ -182,7 +182,7 @@ export const zh: Copy = {
       {
         label: "课程",
         value:
-          "中文、数学、科学或美术，由孩子选一门。\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+          "中文、数学、科学或美术，每天可以选一门。\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
       },
       { label: "送孩子", value: "上午 9:00，Beckendorff Junior High" },
       { label: "接孩子", value: "中午 12:00，Enrichminds" },
@@ -285,7 +285,7 @@ export const zh: Copy = {
     intro: "每一条留言我们都会看，并用邮件回复。",
     campTitle: "报名冬令营",
     campNote:
-      "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。请在报名表中选择参加的日期和课程。",
+      "冬令营时间是 12 月 29 日至 31 日，上午 9:00 至中午 12:00，招收 8 至 12 岁的孩子。三天共 60 美元，单日 20 美元。每天 9:00 请把孩子送到网球地点 Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494。如有变动，我们会发邮件通知您。10:15 开始上课，中午 12:00 接孩子，都在 Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494。请在报名表中选择参加的日期，以及每天要上的课程。",
     campCta: "打开报名表",
     messageTitle: "给我们留言",
     wechatTitle: "更习惯用微信？",

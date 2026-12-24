@@ -7,6 +7,7 @@ import { photos, portraits } from "@/lib/photos";
 
 // Display order. Add a bio under team.bios in lib/copy (both languages).
 const FOUNDERS = ["Benson", "William", "Alex", "Matthew", "Daniel"];
+const ART_TEACHERS = ["Lincy & Lydia"];
 const ASSISTANTS = ["Ryan"];
 
 export default function Team({ lang }: { lang: Lang }) {
@@ -18,7 +19,7 @@ export default function Team({ lang }: { lang: Lang }) {
       <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
           <ul className="lg:col-span-6">
-            {[...FOUNDERS, ...ASSISTANTS].map((name) => {
+            {[...FOUNDERS, ...ART_TEACHERS, ...ASSISTANTS].map((name) => {
               const portrait = portraits[name];
               const bio = t.bios[name];
               return (
@@ -26,7 +27,11 @@ export default function Team({ lang }: { lang: Lang }) {
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="text-section">{name}</h2>
                     <p className="text-ink-soft">
-                      {ASSISTANTS.includes(name) ? t.assistantRole : t.role}
+                      {ART_TEACHERS.includes(name)
+                        ? t.artRole
+                        : ASSISTANTS.includes(name)
+                          ? t.assistantRole
+                          : t.role}
                     </p>
                   </div>
                   {portrait || bio ? (

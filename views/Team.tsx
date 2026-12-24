@@ -7,6 +7,7 @@ import { photos, portraits } from "@/lib/photos";
 
 // Display order. Add a bio under team.bios in lib/copy (both languages).
 const FOUNDERS = ["Benson", "William", "Alex", "Matthew", "Daniel"];
+const ART_TEACHERS = ["Lincy & Lydia"];
 const ASSISTANTS = ["Ryan"];
 
 export default function Team({ lang }: { lang: Lang }) {
@@ -18,26 +19,41 @@ export default function Team({ lang }: { lang: Lang }) {
       <div className={`${PAGE} pt-12 sm:pt-16`}>
         <div className="grid gap-x-14 gap-y-10 pb-16 sm:pb-24 lg:grid-cols-12">
           <ul className="lg:col-span-6">
-            {[...FOUNDERS, ...ASSISTANTS].map((name) => {
-              const portrait = portraits[name];
+            {[...FOUNDERS, ...ART_TEACHERS, ...ASSISTANTS].map((name) => {
+              const faces = portraits[name] ?? [];
               const bio = t.bios[name];
               return (
                 <li key={name} className="rise border-b border-line py-5 last:border-b-0">
                   <div className="flex items-baseline justify-between gap-4">
                     <h2 className="text-section">{name}</h2>
                     <p className="text-ink-soft">
-                      {ASSISTANTS.includes(name) ? t.assistantRole : t.role}
+                      {ART_TEACHERS.includes(name)
+                        ? t.artRole
+                        : ASSISTANTS.includes(name)
+                          ? t.assistantRole
+                          : t.role}
                     </p>
                   </div>
-                  {portrait || bio ? (
+                  {faces.length || bio ? (
                     <div className="mt-2 flow-root sm:flex sm:items-start sm:gap-5">
-                      {portrait ? (
-                        <Image
-                          src={portrait}
-                          alt={name}
-                          sizes="7rem"
-                          className="float-left mt-1.5 mr-4 mb-1 size-24 shrink-0 rounded-photo object-cover sm:mr-0 sm:mb-0 sm:size-28"
-                        />
+                      {faces.length ? (
+                        <div
+                          className={`mt-1.5 flex shrink-0 gap-3 ${
+                            faces.length > 1
+                              ? "mb-3 sm:mb-0 sm:flex-col"
+                              : "float-left mr-4 mb-1 sm:mr-0 sm:mb-0"
+                          }`}
+                        >
+                          {faces.map((face, i) => (
+                            <Image
+                              key={face.src}
+                              src={face}
+                              alt={i === 0 ? name : ""}
+                              sizes="7rem"
+                              className="size-24 rounded-photo object-cover sm:size-28"
+                            />
+                          ))}
+                        </div>
                       ) : null}
                       {bio ? <p className="max-w-[50ch] text-lg text-ink-soft">{bio}</p> : null}
                     </div>

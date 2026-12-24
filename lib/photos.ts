@@ -14,6 +14,8 @@ import readingTable from "@/assets/photos/reading-table.jpg";
 import tableGroup from "@/assets/photos/table-group.jpg";
 import writingHelp from "@/assets/photos/writing-help.jpg";
 import teamAlex from "@/assets/photos/team-alex.jpg";
+import teamArt1 from "@/assets/photos/team-art-1.jpg";
+import teamArt2 from "@/assets/photos/team-art-2.jpg";
 import teamBenson from "@/assets/photos/team-benson.jpg";
 import teamDaniel from "@/assets/photos/team-daniel.jpg";
 import teamMatthew from "@/assets/photos/team-matthew.jpg";
@@ -38,12 +40,13 @@ export const photos = {
   writingHelp,
 };
 
-// Team portraits, by first name. Under 18s need a parent's OK.
-export const portraits: Partial<Record<string, StaticImageData>> = {
-  Alex: teamAlex,
-  Benson: teamBenson,
-  Daniel: teamDaniel,
-  Matthew: teamMatthew,
-  Ryan: teamRyan,
-  William: teamWilliam,
+// Team portraits, by name as shown on the page. Under 18s need a parent's OK.
+export const portraits: Partial<Record<string, StaticImageData[]>> = {
+  Alex: [teamAlex],
+  Benson: [teamBenson],
+  Daniel: [teamDaniel],
+  "Lincy & Lydia": [teamArt1, teamArt2],
+  Matthew: [teamMatthew],
+  Ryan: [teamRyan],
+  William: [teamWilliam],
 };

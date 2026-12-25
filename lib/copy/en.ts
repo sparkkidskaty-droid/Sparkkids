@@ -193,7 +193,7 @@ export const en = {
       {
         label: "Classes",
         value:
-          "Chinese, math, science or art. Your child picks one.\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
+          "Chinese, math, science or art. You pick one for each day.\nEnrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494",
       },
       {
         label: "Drop-off",
@@ -306,7 +306,7 @@ export const en = {
     intro: "We read every message and reply by email.",
     campTitle: "Sign up for winter camp",
     campNote:
-      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. You pick the days and the class on the form.",
+      "Winter camp is December 29 to 31, 9:00 AM to noon, for ages 8 to 12. It costs $60 for all three days or $20 for one. Drop off at 9:00 for tennis at Beckendorff Junior High, 8200 S Fry Rd, Katy, TX 77494. We'll email you if this changes. Classes start at 10:15 and pickup is at noon, both at Enrichminds, 26717 Westheimer Parkway, Suite 403, Katy, TX 77494. You pick the days, and a class for each day, on the form.",
     campCta: "Open the sign-up form",
     messageTitle: "Send us a message",
     wechatTitle: "Prefer WeChat?",
